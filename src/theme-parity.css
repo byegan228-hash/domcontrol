@@ -1,0 +1,241 @@
+/* СГЕНЕРИРОВАНО scripts/gen-theme-parity.mjs — не редактировать вручную.
+   Повторяет размеры/отступы/шрифты тёмной темы для светлой,
+   чтобы переключение темы меняло только цвета. */
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .kpi.card,
+:root[data-theme="light"] .popover,
+:root[data-theme="light"] .modal,
+:root[data-theme="light"] .confirm-modal,
+:root[data-theme="light"] .simple-data,
+:root[data-theme="light"] .module-table,
+:root[data-theme="light"] .finance-workspace,
+:root[data-theme="light"] .resident-panel,
+:root[data-theme="light"] .resident-todo,
+:root[data-theme="light"] .resident-stat,
+:root[data-theme="light"] .resident-howto,
+:root[data-theme="light"] .resident-announce,
+:root[data-theme="light"] .resident-form-card,
+:root[data-theme="light"] .complex-card,
+:root[data-theme="light"] .about-service,
+:root[data-theme="light"] .about-person {
+  border-radius: var(--radius-md);
+}
+:root[data-theme="light"] .btn.primary {
+  border-radius: 999px;
+  font-weight: 800;
+}
+:root[data-theme="light"] .btn.secondary {
+  border-radius: 999px;
+}
+:root[data-theme="light"] .resident-segmented {
+  border-radius: 999px;
+}
+:root[data-theme="light"] .workspace {
+  padding: 24px 32px 64px;
+}
+:root[data-theme="light"] .page-head h1 {
+  font-size: 30px;
+  letter-spacing: -0.8px;
+  font-weight: 800;
+}
+:root[data-theme="light"] .page-head p {
+  font-size: 13px;
+  margin-top: 4px;
+}
+:root[data-theme="light"] .page-head small {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+:root[data-theme="light"] .btn {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 13px;
+  letter-spacing: -0.1px;
+}
+:root[data-theme="light"] .head-buttons {
+  gap: 10px;
+}
+:root[data-theme="light"] .kpi {
+  padding: 18px 20px;
+}
+:root[data-theme="light"] .kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+:root[data-theme="light"] .kpi.card strong {
+  font-size: 26px;
+  letter-spacing: -0.6px;
+  margin: 6px 0 2px;
+}
+:root[data-theme="light"] .kpi-label {
+  font-size: 11px;
+  letter-spacing: 0.2px;
+}
+:root[data-theme="light"] .kpi-meta {
+  font-size: 10px;
+}
+:root[data-theme="light"] .sidebar nav button {
+  height: 46px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 14px;
+  padding: 0 14px;
+  margin: 3px 0;
+}
+:root[data-theme="light"] .sidebar nav button svg {
+  width: 22px;
+  height: 22px;
+}
+:root[data-theme="light"] .sidebar nav button.active {
+  font-weight: 800;
+}
+:root[data-theme="light"] .sidebar nav label {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  padding: 14px 14px 8px;
+}
+:root[data-theme="light"] .brand {
+  height: 78px;
+  padding: 0 16px;
+}
+:root[data-theme="light"] .brand b {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  font-weight: 800;
+}
+:root[data-theme="light"] .brandmark,
+:root[data-theme="light"] .sidebar .brandmark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+:root[data-theme="light"] .topbar {
+  height: 78px;
+  padding: 0 32px;
+}
+:root[data-theme="light"] .global-search {
+  border-radius: 999px;
+  padding: 0 16px;
+  height: 44px;
+}
+:root[data-theme="light"] .global-search input {
+  font-size: 13px;
+}
+:root[data-theme="light"] .lang {
+  border-radius: 999px;
+  padding: 3px;
+}
+:root[data-theme="light"] .lang button {
+  border-radius: 999px;
+  height: 34px;
+  min-width: 44px;
+  font-size: 12px;
+}
+:root[data-theme="light"] .icon-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+}
+:root[data-theme="light"] .resident-modal {
+  border-radius: 20px;
+  padding: 22px;
+}
+:root[data-theme="light"] .modal-head h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+:root[data-theme="light"] .modal-actions .btn.primary {
+  min-width: 130px;
+}
+:root[data-theme="light"] .resident-modal .modal-actions {
+  margin-top: 8px;
+  padding-top: 14px;
+}
+:root[data-theme="light"] .badge {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-weight: 700;
+}
+:root[data-theme="light"] .table-tools select,
+:root[data-theme="light"] .period-bar select,
+:root[data-theme="light"] .status-select,
+:root[data-theme="light"] .detail-control {
+  border-radius: 999px;
+}
+:root[data-theme="light"] .simple-row {
+  padding-top: 13px;
+  padding-bottom: 13px;
+  font-size: 10px;
+}
+:root[data-theme="light"] .request-tabs button {
+  padding-bottom: 12px;
+  font-size: 12px;
+}
+:root[data-theme="light"] .complex-open {
+  font-size: 12px;
+  padding: 14px 14px 4px;
+}
+:root[data-theme="light"] .resident-step {
+  padding: 5px 12px;
+  font-size: 10px;
+}
+:root[data-theme="light"] .resident-step.done {
+  font-weight: 800;
+}
+:root[data-theme="light"] .resident-tabs button,
+:root[data-theme="light"] .request-tabs button {
+  font-size: 12.5px;
+}
+:root[data-theme="light"] .btn.small-btn {
+  height: 36px;
+  font-size: 11px;
+}
+:root[data-theme="light"] .link-button {
+  font-size: 11px;
+  font-weight: 700;
+}
+:root[data-theme="light"] .mobile-nav button {
+  font-size: 9px;
+}
+:root[data-theme="light"] .mobile-nav .center-action i {
+  border-radius: 16px;
+}
+:root[data-theme="light"] .resident-card-home {
+  border-radius: 18px;
+}
+:root[data-theme="light"] .resident-card-home button {
+  border-radius: 999px;
+  font-weight: 800;
+}
+:root[data-theme="light"] .mobile-greeting h1 {
+  font-size: 24px;
+}
+:root[data-theme="light"] .quick-actions button {
+  border-radius: 16px;
+}
+:root[data-theme="light"] .mobile-ticket,
+:root[data-theme="light"] .mobile-request,
+:root[data-theme="light"] .announcement,
+:root[data-theme="light"] .mobile-howto,
+:root[data-theme="light"] .mobile-account-card,
+:root[data-theme="light"] .mobile-menu-list button,
+:root[data-theme="light"] .mobile-section-hero {
+  border-radius: 16px;
+}
+:root[data-theme="light"] .announcement .announce-date {
+  border-radius: 12px;
+}
+:root[data-theme="light"] .mobile-section-head button {
+  font-size: 11px;
+  font-weight: 700;
+}
+:root[data-theme="light"] .mobile-device .badge {
+  font-size: 9px;
+}
+:root[data-theme="light"] .modal.whats-new,
+:root[data-theme="light"] .whats-new.modal {
+  border-radius: 18px;
+  padding: 22px;
+}

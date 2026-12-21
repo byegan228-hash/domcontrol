@@ -1,0 +1,2 @@
+# Зависимости основного приложения DomControl (Python + PySide6)
+PySide6>=6.8,<7

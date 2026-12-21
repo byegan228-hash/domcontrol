@@ -1,0 +1,53 @@
+node_modules/
+dist/
+build/
+.cache/
+.env*
+.vite/
+vite.config.*.timestamp-*
+*.tsbuildinfo
+obj/
+bin/
+.gradle/
+android/local.properties
+android/keystore.properties
+*.keystore
+desktop/wwwroot/
+server/domcontrol.db
+server/domcontrol.db-*
+server/secret.txt
+*-debug.log*
+logs/
+*.log
+.claude-replay.*
+.tmp-*
+/.figma/design-context/
+
+# Platform-managed agentplat state, not project source. In the
+# client-initiated single-repo workspace layout (make's `Path: "."` spec) the
+# repo root IS the workspace root, so these land inside this repo rather than
+# beside it.
+/.plugins/
+/.opencode-skills/
+.neon
+
+.vercel
+.env*
+
+# Python
+__pycache__/
+*.py[cod]
+python_app/build/
+python_app/dist/
+python_app/*.spec
+python_app/.venv/
+.venv/
+
+# Готовые сборки и промежуточные материалы
+release/
+docs/video/
+docs/final-report-assets/render/
+tools/cloudflared.exe
+*.tmp
+*.bak
+

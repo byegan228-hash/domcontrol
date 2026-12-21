@@ -1,0 +1,35 @@
+{
+  "name": "domcontrol",
+  "private": true,
+  "version": "1.0.0",
+  "description": "DomControl — платформа управления жилыми комплексами для УК, сотрудников и жителей",
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/gen-theme-parity.mjs && vite build && node scripts/build-standalone.mjs",
+    "preview": "vite preview",
+    "format": "oxfmt"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.18",
+    "@neon/env": "^2.1.21",
+    "@neon/functions": "^0.11.0",
+    "@supabase/supabase-js": "^2.119.2",
+    "hono": "5.0.0-rc.1",
+    "pg": "^8.23.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "oxfmt": "^0.76.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^8.0.5"
+  }
+}

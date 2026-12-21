@@ -1,0 +1,164 @@
+# DomControl — цифровая платформа управления жилыми комплексами
+
+**DomControl** — учебный IT-проект: платформа для управляющих компаний и жителей, объединяющая заявки, финансы, показания счётчиков, парковку, уборку, объявления, чат и ИИ-помощника.
+
+Основное приложение — настольный клиент на **Python 3 + PySide6 (Qt 6)**. Сайт (React + TypeScript + Vite) и Android-приложение (Java + WebView) являются дополнительными клиентами и работают с тем же облачным API и той же базой данных **Neon PostgreSQL**. ИИ-помощник использует **Groq API (Qwen 3.8 27B)** с резервным локальным ассистентом.
+
+- Публичный сайт: **https://domcontrol-chi.vercel.app**
+- Облачный API: `https://br-plain-wildflower-bg4wvdcz-api.compute.c-9.eu-central-1.aws.neon.tech`
+- Репозиторий GitHub: **https://github.com/byegan228-hash/domcontrol**
+- Итоговый отчёт: `docs/report/Усик_Евгений_ИС-24Б_Backend_Отчет.docx`
+
+---
+
+## 1. Быстрый запуск основного приложения (Python + PySide6)
+
+Требуется Python 3.10+ (проверено на Python 3.15).
+
+```bat
+pip install -r python_app\requirements.txt
+python python_app\main.py
+```
+
+Или запустите `run_python.bat` в корне проекта — скрипт установит PySide6, если её нет, и откроет приложение.
+
+Готовая Windows-сборка: `DomControl-Windows.zip` (распаковать целиком и запустить `DomControl.exe`). Сборка из исходников:
+
+```bat
+cd python_app
+build_exe.bat
+```
+
+Результат: `python_app\dist\DomControl\DomControl.exe`. Адрес API можно переопределить переменной окружения `DOMCONTROL_API_URL`.
+
+Подробнее о приложении: [`python_app/README.md`](./python_app/README.md).
+
+## 2. Демо-аккаунты
+
+| Роль | Электронная почта | Пароль |
+|---|---|---|
+| Суперадминистратор | `admin@domcontrol.kz` | `admin1234` |
+| Руководитель УК | `director@domcontrol.kz` | `demo1234` |
+| Управляющий ЖК | `manager@domcontrol.kz` | `demo1234` |
+| Диспетчер | `dispatcher@domcontrol.kz` | `demo1234` |
+| Бухгалтер | `accountant@domcontrol.kz` | `demo1234` |
+| Технический сотрудник | `technician@domcontrol.kz` | `demo1234` |
+| Житель | `resident@domcontrol.kz` | `demo1234` |
+
+В окне входа Python-приложения и на сайте доступен быстрый вход нажатием на демо-роль.
+
+## 3. Что реализовано
+
+- **7 ролей** с разграничением доступа и редактируемой матрицей прав (`role_permissions`).
+- **Заявки**: создание, приоритеты, назначение исполнителя, статусы (`new → accepted → assigned → inProgress / waitingMaterials → completed → closed`, `rejected`), история в JSONB.
+- **Финансы**: начисления по услугам, демо-оплата, платежи, задолженности, квитанция, собираемость, экспорт CSV.
+- **Показания счётчиков**: холодная и горячая вода, электроэнергия; расчёт расхода и стоимости по тарифам.
+- **Инфраструктура**: парковка (схема и статусы мест), задания уборки, объявления.
+- **Коммуникации**: общий чат с именами отправителей, личные диалоги, уведомления.
+- **ИИ-помощник**: `/api/ai/chat`, контекст из данных пользователя (заявки, счета, парковка, уборка, объявления, показания), каскад провайдеров Neon AI Gateway → Groq → OpenRouter → Gemini → локальный ассистент.
+- **Темы**: тёмная и светлая (мягкая шалфейная палитра), адаптация к небольшим экранам.
+- **Языки**: русский и казахский на сайте/в Android-версии; ИИ-помощник отвечает на русском или казахском.
+- **Сборки**: Python/PySide6 Windows-приложение, Android APK, веб-версия и автономный `DomControl.html`.
+- **Синхронизация**: SSE `/api/events` для веба, bootstrap-обновление в Python-приложении, общая база Neon.
+
+## 4. Структура проекта
+
+```text
+python_app/            Основное приложение Python 3 + PySide6
+  main.py              Окно входа, главное окно, роли, темы, QThread
+  pages.py             Экраны и диалоги (15 разделов)
+  api.py               HTTP-клиент REST API
+  theme.py             Тёмная и светлая темы QSS
+  widgets.py           Общие UI-компоненты
+  assets/              Иконка приложения
+  requirements.txt     Зависимости (PySide6)
+  build_exe.bat        Сборка EXE (PyInstaller)
+
+functions/api/index.ts Облачный API (Neon Functions, TypeScript, Hono):
+                       схема БД, seed, auth, CRUD, синхронизация, ИИ
+neon.ts                Конфигурация Neon Function (env, AI Gateway)
+
+src/                   Веб-версия (React 19, TypeScript, Vite, PWA)
+android/               Android-приложение (Java, WebView, Gradle)
+desktop/               Предыдущая версия для Windows (C#, WinForms) — история разработки
+public/                Статические файлы сайта:
+                       DomControl-Android.apk, DomControl-Windows.zip, DomControl.html
+release/               Копии установочных файлов (локально)
+docs/                  Материалы отчёта, схемы, скриншоты, видео
+  report/              Итоговый отчёт .docx
+  final-report-assets/ Рисунки и диаграммы отчёта
+tools/                 Скрипты сборки диаграмм и отчёта
+server/                Локальный Node.js API для разработки (не требуется для продакшена)
+```
+
+## 5. Облачный API и база данных
+
+- **API**: `functions/api/index.ts` (Hono на Neon Functions). При первом запуске автоматически создаёт 14 таблиц и заполняет демо-данные (идемпотентный seed, версия `seed_version = 5`).
+- **База**: Neon PostgreSQL, проект `late-rain-70852844`, ветка `production`, база `neondb`.
+- **Таблицы**: `users`, `requests`, `bills`, `payments`, `meters`, `notifications`, `feedback`, `parking_spaces`, `cleaning_tasks`, `announcements`, `conversations`, `messages`, `role_permissions`, `app_meta`.
+- **Секреты**: `DC_SECRET`, `GROQ_API_KEY`, `DATABASE_URL` хранятся только в переменных окружения (`.env.local` не коммитится).
+
+Основные эндпоинты:
+
+| Метод | Путь | Назначение |
+|---|---|---|
+| POST | `/api/auth/login`, `/api/auth/register` | Вход и регистрация жителя |
+| GET | `/api/me`, `/api/bootstrap`, `/api/events` | Профиль, данные для синхронизации, SSE |
+| POST / PATCH | `/api/requests`, `/api/requests/:id` | Заявки |
+| POST | `/api/bills`, `/api/bills/:id/pay` | Начисления и демо-оплата |
+| POST | `/api/meters` | Показания счётчиков |
+| POST / PATCH | `/api/parking`, `/api/cleaning`, `/api/announcements` | Парковка, уборка, объявления |
+| POST | `/api/messages` | Сообщения чата |
+| PATCH | `/api/me`, `/api/me/password`, `/api/permissions`, `/api/users/:id/role` | Профиль, пароль, права, роли |
+| POST | `/api/residents` | Добавление жителя сотрудником |
+| POST | `/api/ai/chat` | ИИ-помощник |
+
+## 6. Развёртывание и сборка
+
+### Backend (Neon Functions)
+
+```bat
+neon deploy --env .env.local
+```
+
+`neon.ts` подключает `aiGateway: true`, переменные `DC_SECRET` и `GROQ_API_KEY`. После деплоя доступны сервисы Postgres, Functions и AI Gateway. Если на аккаунте нет AI-кредитов Neon, помощник использует бесплатный Groq; при отсутствии ключа — локальный ассистент.
+
+### Сайт (Vercel)
+
+```bat
+npm run build
+vercel --prod --yes
+```
+
+`npm run build` последовательно запускает `gen-theme-parity.mjs`, `vite build` и `build-standalone.mjs` (создаёт `dist/DomControl.html`). Установочные файлы из `public/` раздаются сайтом по HTTPS.
+
+### Android APK
+
+```bat
+cd android
+gradle assembleRelease --no-daemon
+```
+
+Нужны `JAVA_HOME` (Android Studio JBR) и `ANDROID_HOME`. Результат: `android\app\build\outputs\apk\release\app-release.apk`, копируется в `public\DomControl-Android.apk`.
+
+### Windows (Python + PySide6)
+
+```bat
+cd python_app
+build_exe.bat
+```
+
+Затем `python_app\dist\DomControl\*` упаковывается в `DomControl-Windows.zip` вместе с `README.txt`.
+
+## 7. Итоговые материалы
+
+- Отчёт `.docx`: `docs/report/Усик_Евгений_ИС-24Б_Backend_Отчет.docx`
+- Видеоролик: `docs/DomControl_IT_project_video.mp4`
+- Исходный код, схема БД, инструкции: текущий репозиторий GitHub
+- Установочные файлы: `public/DomControl-Android.apk`, `public/DomControl-Windows.zip`, `public/DomControl.html`
+
+## 8. Примечания
+
+- Платежи выполняются в демонстрационном режиме (без реального эквайринга).
+- Для синхронизации данных и работы ИИ-помощника требуется интернет.
+- Ключи и пароли не хранятся в репозитории; `.env.local`, `.neon`, `.vercel`, `node_modules`, `dist` и промежуточные файлы сборки исключены через `.gitignore`.
