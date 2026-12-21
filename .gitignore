@@ -10,9 +10,6 @@ vite.config.*.timestamp-*
 android/local.properties
 android/keystore.properties
 *.keystore
-server/domcontrol.db
-server/domcontrol.db-*
-server/secret.txt
 *-debug.log*
 logs/
 *.log
@@ -42,7 +39,6 @@ python_app/.venv/
 
 # Готовые сборки и промежуточные материалы
 release/
-docs/video/
 docs/final-report-assets/render/
 tools/cloudflared.exe
 *.tmp

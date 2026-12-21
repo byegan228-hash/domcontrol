@@ -59,7 +59,6 @@ python_app/
   widgets.py    — общие элементы интерфейса, таблицы, переключатели
   assets/       — иконка приложения
 functions/api/  — облачный API на Neon Functions (TypeScript), общий для сайта, Android и Python-приложения
-server/         — локальный Node.js API для разработки (не требуется для работы готового приложения)
 src/, android/  — веб-версия и Android-клиент (дополнительные части проекта)
 ```
 

@@ -16,12 +16,11 @@ EXCLUDE_DIRS = {
     ".venv", "obj", "bin", ".cache", ".gradle", "build",
 }
 EXCLUDE_REL_DIRS = {
-    "python_app/build", "python_app/dist", "docs/video", "docs/final-report-assets/render",
+    "python_app/build", "python_app/dist", "docs/final-report-assets/render",
     "android/app/build", "android/.gradle",
 }
 EXCLUDE_NAMES = {
     ".env.local", ".env", "cloudflared.exe", "local.properties", "keystore.properties",
-    "domcontrol.db", "domcontrol.db-shm", "domcontrol.db-wal", "secret.txt",
 }
 
 SUBMISSION = """DOMCONTROL — ИТОГОВЫЙ ПРОЕКТ (Усик Евгений, ИС-24Б)
@@ -65,8 +64,6 @@ def excluded(rel: Path) -> bool:
     if any(rel_posix == d or rel_posix.startswith(d + "/") for d in EXCLUDE_REL_DIRS):
         return True
     if rel.name in EXCLUDE_NAMES or rel.suffix in {".pyc", ".pyo"} or rel.name.endswith(".spec"):
-        return True
-    if rel_posix.startswith("server/domcontrol.db"):
         return True
     return False
 
