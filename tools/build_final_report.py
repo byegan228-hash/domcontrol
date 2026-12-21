@@ -157,6 +157,39 @@ def configure_styles() -> None:
         spf.keep_together = True
 
 
+def add_field(paragraph, instruction: str, placeholder: str, font_name: str, size: int, dirty: bool = False) -> None:
+    """Вставляет поле Word (PAGE, TOC) отдельными run'ами: begin, instrText, separate, результат, end."""
+    begin_run = paragraph.add_run()
+    set_run_font(begin_run, font_name, size)
+    fld_begin = OxmlElement("w:fldChar")
+    fld_begin.set(qn("w:fldCharType"), "begin")
+    if dirty:
+        fld_begin.set(qn("w:dirty"), "true")
+    begin_run._r.append(fld_begin)
+
+    instr_run = paragraph.add_run()
+    set_run_font(instr_run, font_name, size)
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = instruction
+    instr_run._r.append(instr)
+
+    sep_run = paragraph.add_run()
+    set_run_font(sep_run, font_name, size)
+    fld_sep = OxmlElement("w:fldChar")
+    fld_sep.set(qn("w:fldCharType"), "separate")
+    sep_run._r.append(fld_sep)
+
+    result_run = paragraph.add_run(placeholder)
+    set_run_font(result_run, font_name, size)
+
+    end_run = paragraph.add_run()
+    set_run_font(end_run, font_name, size)
+    fld_end = OxmlElement("w:fldChar")
+    fld_end.set(qn("w:fldCharType"), "end")
+    end_run._r.append(fld_end)
+
+
 def setup_document() -> None:
     section = DOC.sections[0]
     section.orientation = WD_ORIENT.PORTRAIT
@@ -177,24 +210,7 @@ def setup_document() -> None:
     footer_p.paragraph_format.space_after = Pt(0)
     footer_p.paragraph_format.line_spacing = 1.0
 
-    run = footer_p.add_run()
-    set_run_font(run, "Times New Roman", 12)
-    fld_begin = OxmlElement("w:fldChar")
-    fld_begin.set(qn("w:fldCharType"), "begin")
-    instr = OxmlElement("w:instrText")
-    instr.set(qn("xml:space"), "preserve")
-    instr.text = " PAGE "
-    fld_sep = OxmlElement("w:fldChar")
-    fld_sep.set(qn("w:fldCharType"), "separate")
-    txt = OxmlElement("w:t")
-    txt.text = "2"
-    fld_end = OxmlElement("w:fldChar")
-    fld_end.set(qn("w:fldCharType"), "end")
-    run._r.append(fld_begin)
-    run._r.append(instr)
-    run._r.append(fld_sep)
-    run._r.append(txt)
-    run._r.append(fld_end)
+    add_field(footer_p, " PAGE ", "2", "Times New Roman", 12)
 
     # первая страница (титульный лист) — без номера
     first_footer = section.first_page_footer.paragraphs[0]
@@ -418,25 +434,14 @@ def build_title_page() -> None:
     toc_p.paragraph_format.line_spacing = 1.15
     toc_p.paragraph_format.space_before = Pt(0)
     toc_p.paragraph_format.space_after = Pt(0)
-    run = toc_p.add_run()
-    set_run_font(run, "Times New Roman", 12)
-    fld_begin = OxmlElement("w:fldChar")
-    fld_begin.set(qn("w:fldCharType"), "begin")
-    fld_begin.set(qn("w:dirty"), "true")
-    instr = OxmlElement("w:instrText")
-    instr.set(qn("xml:space"), "preserve")
-    instr.text = ' TOC \\o "1-2" \\h \\z \\u '
-    fld_sep = OxmlElement("w:fldChar")
-    fld_sep.set(qn("w:fldCharType"), "separate")
-    txt = OxmlElement("w:t")
-    txt.text = "Содержание обновляется в Word: выделите поле и нажмите F9 (или Ctrl+A, затем F9)."
-    fld_end = OxmlElement("w:fldChar")
-    fld_end.set(qn("w:fldCharType"), "end")
-    run._r.append(fld_begin)
-    run._r.append(instr)
-    run._r.append(fld_sep)
-    run._r.append(txt)
-    run._r.append(fld_end)
+    add_field(
+        toc_p,
+        ' TOC \\o "1-2" \\h \\z \\u ',
+        "Содержание обновляется в Word: выделите поле и нажмите F9 (или Ctrl+A, затем F9).",
+        "Times New Roman",
+        12,
+        dirty=True,
+    )
 
 
 # ─────────────────────────────────────────────────────────────────────
