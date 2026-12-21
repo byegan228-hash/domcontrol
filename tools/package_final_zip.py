@@ -17,7 +17,7 @@ EXCLUDE_DIRS = {
 }
 EXCLUDE_REL_DIRS = {
     "python_app/build", "python_app/dist", "docs/video", "docs/final-report-assets/render",
-    "desktop/wwwroot", "android/app/build", "android/.gradle",
+    "android/app/build", "android/.gradle",
 }
 EXCLUDE_NAMES = {
     ".env.local", ".env", "cloudflared.exe", "local.properties", "keystore.properties",
@@ -31,7 +31,6 @@ SUBMISSION = """DOMCONTROL — ИТОГОВЫЙ ПРОЕКТ (Усик Евге�
 - functions/api/index.ts, neon.ts — облачный API Neon Functions (TypeScript, Hono) и конфигурация Neon
 - src/, public/ — веб-версия React + TypeScript + Vite, PWA и установочные файлы
 - android/ — исходный код Android-приложения (Java, WebView, Gradle)
-- desktop/ — предыдущая версия для Windows (C#) как история разработки
 - database/ — SQL-экспорт рабочей базы Neon (схема, данные, полный дамп)
 - docs/report/ — итоговый индивидуальный отчёт .docx
 - docs/DomControl_IT_project_video.mp4 — итоговый видеоролик (3 мин 15 с)

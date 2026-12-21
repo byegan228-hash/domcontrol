@@ -743,7 +743,7 @@ def build_chapter2_rest() -> None:
         "Таблица 2.5 – Проблемы, причины и способы решения",
         ["Проблема", "Причина", "Решение", "Результат"],
         [
-            ["Несоответствие требованию Python + PySide6", "Windows-версия была на C# WinForms + WebView2", "Нативное приложение на Python + PySide6 с тем же API", "Соответствует заданию"],
+            ["Данные не синхронизировались между устройствами", "Локальное хранение данных в прототипе", "Перенос данных в Neon PostgreSQL и единый REST API", "Общая база для сайта, Android и Python-клиента"],
             ["Модели Neon AI Gateway недоступны", "Нет AI-кредитов на аккаунте", "Каскад провайдеров, локальный резерв, бесплатный Groq", "Ответы через Qwen 3.8 27B, при сбое — локально"],
             ["Модель llama-3.3-70b-versatile отсутствует", "Изменился каталог бесплатных моделей Groq", "Протестированы доступные модели, выбрана qwen/qwen3.8-27b", "Стабильные ответы на русском"],
             ["Зависание интерфейса при сети", "Синхронные вызовы API в главном потоке", "Вход, синхронизация и ИИ вынесены в QThread", "Интерфейс отзывчив"],
@@ -870,7 +870,7 @@ def build_appendices() -> None:
     bullet("`python_app/` — основное приложение на Python + PySide6 (`main.py`, `pages.py`, `api.py`, `theme.py`, `widgets.py`, `assets/`, `requirements.txt`, `README.md`, `build_exe.bat`).")
     bullet("`functions/api/index.ts` — облачный API на Neon Functions (TypeScript, Hono): схема БД, seed, аутентификация, CRUD, синхронизация, ИИ-эндпоинт и каскад провайдеров.")
     bullet("`src/` — веб-версия на React + TypeScript + Vite (7 ролей, мобильный интерфейс жителя, RU/KZ, тёмная и светлая темы, Service Worker).")
-    bullet("`android/` — Android-приложение (Java, WebView, `ReceiptBridge`), `desktop/` — предыдущая версия для Windows (C#, сохранена как история разработки).")
+    bullet("`android/` — Android-приложение (Java, WebView, `ReceiptBridge`).")
     bullet("`public/` и `release/` — установочные файлы `DomControl-Android.apk`, `DomControl-Windows.zip`, `DomControl.html`.")
     bullet("`docs/` — схема БД, диаграммы и материалы отчёта (`docs/final-report-assets/`, `docs/report/`), итоговый видеоролик `docs/DomControl_IT_project_video.mp4` (3 мин 15 с) и сценарий `docs/video_script.md`.")
     bullet("`database/` — SQL-экспорт рабочей базы Neon: `domcontrol_schema.sql`, `domcontrol_data.sql`, `domcontrol_full.sql`.")

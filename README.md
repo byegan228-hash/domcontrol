@@ -80,7 +80,6 @@ neon.ts                Конфигурация Neon Function (env, AI Gateway)
 
 src/                   Веб-версия (React 19, TypeScript, Vite, PWA)
 android/               Android-приложение (Java, WebView, Gradle)
-desktop/               Предыдущая версия для Windows (C#, WinForms) — история разработки
 public/                Статические файлы сайта:
                        DomControl-Android.apk, DomControl-Windows.zip, DomControl.html
 release/               Копии установочных файлов (локально)

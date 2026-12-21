@@ -6,13 +6,10 @@ build/
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo
-obj/
-bin/
 .gradle/
 android/local.properties
 android/keystore.properties
 *.keystore
-desktop/wwwroot/
 server/domcontrol.db
 server/domcontrol.db-*
 server/secret.txt

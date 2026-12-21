@@ -1,76 +1,62 @@
-# DomControl — Android и Windows
+# DomControl — сборка Android и Windows (Python + PySide6)
 
-Готовые файлы лежат в папке `Downloads\Telegram Desktop`:
+Готовые файлы лежат в `public/` и в корне `Downloads\Telegram Desktop`:
 
-- **Android:** `DomControl-Android.apk`
-- **Windows:** `DomControl-Windows.zip`
+- **Android:** `DomControl-Android.apk` (~3,5 МБ)
+- **Windows (основное приложение):** `DomControl-Windows.zip` (~49 МБ)
 
-Эти же файлы лежат в `public/` и раздаются сайтом: кнопка «Скачать приложение»
-открывает выбор Android / Windows. В нативных приложениях кнопка скрыта
-(добавляется параметр `?native=android` / `?native=windows`).
+Эти же файлы раздаются сайтом DomControl по HTTPS.
 
 ## Android
 
-1. Скопируйте APK на телефон.
-2. Разрешите установку из неизвестных источников для файлового менеджера/браузера.
-3. Установите `DomControl-Android.apk`.
-4. Откройте приложение DomControl.
+1. Скачайте APK на телефон.
+2. Разрешите установку из неизвестных источников.
+3. Установите `DomControl-Android.apk` и откройте приложение DomControl.
 
-APK подписан релизным ключом. Пакет: `kz.domcontrol.app`, версия `1.0.0`,
-минимальный Android 7.0 (API 24).
+Пакет: `kz.domcontrol.app`, минимальная версия Android 7.0 (API 24). Приложение использует WebView, общий API и локальный интерфейс из `DomControl.html`.
 
-Что внутри: всё приложение DomControl, включая оплату, заявки, показания,
-русский/казахский интерфейс и офлайн-данные.
+Сборка из исходников (из папки `android`):
 
-## Windows
+```bat
+set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
+set ANDROID_HOME=C:\Users\<user>\AppData\Local\Android\Sdk
+gradle assembleRelease --no-daemon
+```
 
-1. Распакуйте `DomControl-Windows.zip` в любую папку.
+Результат: `android\app\build\outputs\apk\release\app-release.apk` → скопировать в `public\DomControl-Android.apk`.
+
+## Windows — основное приложение Python + PySide6
+
+1. Распакуйте `DomControl-Windows.zip` **целиком** в любую папку (рядом с `DomControl.exe` должна быть папка `_internal`).
 2. Запустите `DomControl.exe`.
+3. Требования: Windows 10/11 x64, интернет для синхронизации с общей базой Neon. Дополнительные библиотеки устанавливать не требуется.
 
-Требуется Windows 10/11 x64 и компонент **Microsoft Edge WebView2 Runtime**
-(на Windows 11 уже установлен). Если его нет — скачать:
-https://developer.microsoft.com/microsoft-edge/webview2/
+Запуск из исходников:
 
-Windows может показать SmartScreen, потому что EXE не подписан платным
-сертификатом. Нажмите «Подробнее» → «Выполнить в любом случае».
-
-## Общая база
-
-Сайт и приложения берут данные из API `server/`. Адрес задаётся в `.env.local`:
-
-```
-VITE_API_URL=http://192.168.10.2:8787
+```bat
+pip install -r python_app\requirements.txt
+python python_app\main.py
 ```
 
-Для телефона в той же Wi-Fi-сети должен быть указан IP компьютера, а порт
-`8787` открыт в брандмауэре. После смены адреса нужно пересобрать сайт,
-APK и EXE.
+Сборка EXE (PyInstaller):
 
-## Как пересобрать после изменений сайта
+```bat
+cd python_app
+build_exe.bat
+```
 
-1. Соберите веб-версию:
+Результат: `python_app\dist\DomControl\DomControl.exe` и папка `_internal`; вместе с `README.txt` упаковываются в `DomControl-Windows.zip`.
+
+## Обновление после изменения сайта
+
+1. Собрать веб-версию и автономный файл:
    ```bash
-   pnpm build
+   npm run build
    ```
-2. Скопируйте `public/DomControl.html`:
-   - в `android/app/src/main/assets/DomControl.html`;
-   - в `desktop/wwwroot/index.html` и `desktop/wwwroot/DomControl.html`.
-3. Android (из папки `android`):
-   ```bash
-   set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
-   set ANDROID_HOME=C:\Users\<user>\AppData\Local\Android\Sdk
-   gradle assembleRelease
-   ```
-   APK: `android/app/build/outputs/apk/release/app-release.apk`
-4. Windows (из папки `desktop`):
-   ```bash
-   dotnet publish -c Release -r win-x64 --self-contained true ^
-     -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
-   ```
-   EXE: `desktop/bin/Release/net10.0-windows/win-x64/publish/DomControl.exe`
+2. Скопировать `public\DomControl.html` в `android\app\src\main\assets\DomControl.html`.
+3. Пересобрать APK (см. выше).
+4. Для Windows-приложения на Python пересборка веб-версии не требуется: оно загружает данные через API.
 
-## Ключ подписи Android
+## Подпись Android
 
-Ключ лежит в `android/domcontrol-release.keystore`, параметры — в
-`android/keystore.properties`. **Не публикуйте эти файлы.** Если ключ потерять,
-обновления APK нельзя будет установить поверх старой версии.
+Ключ подписи находится в `android\domcontrol-release.keystore`, параметры — в `android\keystore.properties`. Эти файлы не публикуются в репозитории.
