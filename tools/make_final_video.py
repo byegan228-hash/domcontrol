@@ -12,17 +12,16 @@ import wave
 from pathlib import Path
 
 import imageio_ffmpeg
-from gtts import gTTS
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 PROJECT = Path(r"C:\Users\byega\Downloads\Telegram Desktop\DomControl-PWA\DomControl")
 FIG = PROJECT / "docs" / "final-report-assets" / "figures"
-WORK = Path(r"C:\Users\byega\AppData\Local\Temp\opencode\dc_video_build")
+WORK = Path(r"C:\Users\byega\AppData\Local\Temp\opencode\dc_video_build_v3")
 OUT_DIR = PROJECT / "docs"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
-VOICE = "gTTS-ru"
-RATE = "+0%"
-TEMPO = 1.22
+VOICE = "ru-RU-SvetlanaNeural"
+RATE = "+3%"
+TEMPO = 1.0
 
 FONT_REG = r"C:\Windows\Fonts\segoeui.ttf"
 FONT_BOLD = r"C:\Windows\Fonts\segoeuib.ttf"
@@ -269,14 +268,14 @@ def slide2() -> Image.Image:
 
 
 def slide3() -> Image.Image:
-    slide = start_slide(3, "ОСНОВНОЕ ПРИЛОЖЕНИЕ", "Python + PySide6: нативный клиент", "Qt 6 · PySide6 6.12 · фоновые потоки QThread")
+    slide = start_slide(3, "ОСНОВНОЕ ПРИЛОЖЕНИЕ", "Python + PySide6: знакомый интерфейс", "QtWebView + системный WebView2 · единый веб-интерфейс DomControl")
     d = ImageDraw.Draw(slide)
     panel(FIG / "python_manager_dashboard.png", (844, 268, 1838, 926), border=(64, 82, 114))
     features = [
-        ("◈", "7 ролевых навигаций", "У каждой роли — свои разделы и область данных"),
-        ("◐", "Тёмная и светлая темы", "Мягкая шалфейная палитра без лишней яркости"),
-        ("◷", "QThread для сети и ИИ", "Интерфейс не зависает во время запросов"),
-        ("▤", "15 экранов и диалогов", "Дашборд, заявки, финансы, парковка, уборка, чат, отчёты"),
+        ("◈", "Интерфейс как раньше", "Тот же дизайн, что на сайте и в прежней версии"),
+        ("◐", "Тёмная и светлая темы", "Мягкая шалфейная палитра и контрастный тёмный режим"),
+        ("◷", "Системный WebView2", "Без тяжёлого Chromium — сборка около 49 МБ"),
+        ("▤", "Python-оболочка", "Окно, настройки, сессия, горячие клавиши, загрузки"),
         ("⚙", "Сборка PyInstaller", "DomControl.exe и папка _internal в Windows ZIP"),
     ]
     yy = 280
@@ -433,7 +432,7 @@ def slide8() -> Image.Image:
     slide = start_slide(8, "РЕЗУЛЬТАТЫ", "DomControl готов к защите", "Работающая платформа, исходный код и итоговые материалы")
     d = ImageDraw.Draw(slide)
     results = [
-        ("Python 3 + PySide6", "основное приложение: 15 экранов, 7 ролей, QThread, темы"),
+        ("Python 3 + PySide6", "основное приложение: QtWebView/WebView2, единый дизайн, загрузки"),
         ("Neon PostgreSQL", "14 таблиц, общая база, REST API, JWT, SSE-синхронизация"),
         ("Groq Qwen 3.8 27B", "ИИ-помощник по данным ЖК + локальный резерв"),
         ("Три платформы", "веб-версия, Android APK, Windows-приложение"),
@@ -471,29 +470,85 @@ def slide8() -> Image.Image:
 #  Текст озвучки
 # ─────────────────────────────────────────────────────────────────────
 VOICEOVERS = [
-    "DomControl — цифровая платформа для управляющих компаний и жителей. Основное приложение написано на Python с библиотекой PySide6, данные хранятся в общей базе Neon PostgreSQL, а ИИ-помощник работает через Groq. Авторы проекта — Усик Евгений и Сексембаев Адиль, группа ИС-24Б.",
-    "В управляющих компаниях заявки, платежи, показания и объявления часто разрознены: сотрудники работают в разных таблицах и мессенджерах. DomControl объединяет эти процессы в одном окне. Семь ролей, общая база данных и синхронизация между сайтом, Android-приложением и настольным клиентом.",
-    "Основное приложение разработано на Python и PySide6. Окно входа поддерживает быстрый демо-вход для семи ролей. Главное окно содержит ролевую навигацию, дашборды с реальными показателями и переключение тёмной и светлой тем. Сетевые запросы и обращения к ИИ выполняются в фоновых потоках QThread, поэтому интерфейс остаётся отзывчивым.",
-    "Платформа поддерживает семь ролей: житель, диспетчер, техник, бухгалтер, управляющий, руководитель и суперадминистратор. Реализованы заявки, финансы, показания счётчиков, парковка, уборка, объявления, чат, отчёты и редактируемая матрица прав. Изменения прав сохраняются в базе данных.",
-    "Все клиенты работают через единый облачный API на Neon Functions. Данные хранятся в четырнадцати таблицах Neon PostgreSQL. Синхронизация веб-версии построена на Server-Sent Events, а настольное приложение автоматически загружает свежие данные. Изменения сразу видны на сайте, в Android-приложении и в Python-клиенте.",
-    "ИИ-помощник отвечает на вопросы жителей и сотрудников по реальным данным: заявкам, счетам, парковке, уборке и объявлениям. Сервер формирует контекст из базы данных, передаёт его модели Qwen через Groq API и возвращает ответ. Если провайдер недоступен, включается локальный ИИ-ассистент. На вопрос о количестве открытых заявок помощник отвечает: у вас одна активная заявка.",
-    "Платформа собрана для трёх сред: сайт с русским и казахским языками, Android-приложение и основное Windows-приложение на Python и PySide6. Установочные файлы доступны на сайте. Тестирование подтвердило вход всех ролей, разграничение доступа, работу заявок, платежей, матрицы прав, ИИ-помощника и запуск собранного приложения.",
-    "В результате создана работающая платформа с открытым исходным кодом, итоговым отчётом и видео. Личный вклад: серверная логика и база данных, основное приложение на Python и PySide6, интеграция ИИ, сборка и тестирование. Полный код опубликован на GitHub. Спасибо за внимание!",
+    "Привет! Это DomControl — платформа для управляющих компаний и жителей. Основное приложение написано на Python и PySide6. Данные хранятся в общей базе Neon, а ИИ-помощник работает через Groq. Проект сделали Усик Евгений и Сексембаев Адиль, группа ИС-24Б.",
+    "В управляющих компаниях заявки, платежи, показания и объявления часто живут в разных таблицах и чатах. DomControl собирает всё в одном месте: семь ролей, общая база и синхронизация между сайтом, Android-приложением и настольным клиентом.",
+    "Основное приложение — на Python и PySide6. Оно открывает единый интерфейс DomControl в системном WebView2, поэтому выглядит так же, как сайт и прежняя версия. Python отвечает за окно, настройки, сессию, скачивание квитанций и сборку. Внутри — вход для семи ролей, дашборды и переключение тёмной и светлой темы.",
+    "Житель создаёт заявки, передаёт показания и оплачивает счета. Диспетчер распределяет обращения, техник отмечает статусы, бухгалтер ведёт начисления, а управляющий следит за парковкой, уборкой и объявлениями. Права ролей настраиваются в матрице и сохраняются в базе данных.",
+    "Все клиенты работают через один API на Neon Functions. Данные лежат в четырнадцати таблицах Neon PostgreSQL. Веб-интерфейс получает обновления через Server-Sent Events, поэтому изменения сразу видны на сайте, в Android-приложении и в настольном клиенте на Python.",
+    "ИИ-помощник отвечает по реальным данным: заявкам, счетам, парковке, уборке и объявлениям. Сервер собирает контекст из базы, отправляет его модели Qwen через Groq и возвращает ответ. Если сервис недоступен, подключается локальный ассистент. Например, на вопрос об открытых заявках помощник отвечает: у вас одна активная заявка.",
+    "Проект собран для трёх платформ: сайт с русским и казахским языками, Android-приложение и Windows-клиент на Python и PySide6. Установочные файлы можно скачать прямо с сайта. Тесты подтвердили вход всех ролей, разграничение доступа, работу заявок, платежей, прав и ИИ-помощника.",
+    "Что в итоге? Работающая платформа, открытый код на GitHub, отчёт и это видео. Мой вклад — серверная логика, база данных, интеграция ИИ, основное приложение на Python и PySide6, сборка и тестирование. Спасибо за внимание!",
 ]
 
 
-def synth(text: str, out_mp3: Path) -> None:
-    """Озвучка через gTTS (Google Translate TTS, русский голос)."""
-    last_error: Exception | None = None
-    for attempt in range(4):
-        try:
-            gTTS(text, lang="ru", slow=False).save(str(out_mp3))
-            if out_mp3.exists() and out_mp3.stat().st_size > 1000:
-                return
-        except Exception as error:  # noqa: BLE001
-            last_error = error
-            time.sleep(2 + attempt * 2)
-    raise RuntimeError(f"TTS failed: {last_error}")
+def split_sentences(text: str, limit: int = 220) -> list[str]:
+    """Разбивает текст сцены на смысловые фрагменты до ~220 символов (стабильная работа Edge TTS)."""
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", text.strip()) if part.strip()]
+    chunks: list[str] = []
+    current = ""
+    for sentence in sentences:
+        if current and len(current) + 1 + len(sentence) > limit:
+            chunks.append(current)
+            current = sentence
+        else:
+            current = (current + " " + sentence).strip()
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+def synth(text: str, out_wav: Path) -> None:
+    """Естественная нейросетевая озвучка Edge TTS (ru-RU-SvetlanaNeural), фрагментами с повторами."""
+    chunks_dir = out_wav.parent / (out_wav.stem + "_chunks")
+    chunks_dir.mkdir(parents=True, exist_ok=True)
+    chunks = split_sentences(text, limit=220)
+    wav_parts: list[Path] = []
+    for ci, chunk in enumerate(chunks):
+        text_file = chunks_dir / f"part{ci}.txt"
+        mp3 = chunks_dir / f"part{ci}.mp3"
+        part_wav = chunks_dir / f"part{ci}.wav"
+        text_file.write_text(chunk, encoding="utf-8")
+        if not part_wav.exists() or part_wav.stat().st_size < 2000:
+            ok = False
+            result = None
+            if mp3.exists() and mp3.stat().st_size > 2000:
+                ok = True
+            else:
+                for attempt in range(1, 26):
+                    if mp3.exists():
+                        try:
+                            mp3.unlink()
+                        except OSError:
+                            pass
+                    result = subprocess.run(
+                        [sys.executable, "-m", "edge_tts", "-f", str(text_file), "-v", VOICE, f"--rate={RATE}", "--write-media", str(mp3)],
+                        capture_output=True,
+                        text=True,
+                        encoding="utf-8",
+                        errors="replace",
+                        timeout=90,
+                    )
+                    if result.returncode == 0 and mp3.exists() and mp3.stat().st_size > 2000:
+                        ok = True
+                        break
+                    print(f"    chunk {ci + 1}/{len(chunks)} attempt {attempt} failed, retry...", flush=True)
+                    time.sleep(2 if attempt % 3 else 5)
+            if not ok:
+                raise RuntimeError(f"TTS failed for chunk {ci}: {(result.stderr if result else '')[-300:]}")
+            run([FFMPEG, "-y", "-i", str(mp3), "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(part_wav)])
+        wav_parts.append(part_wav)
+    # Склейка фрагментов с короткими паузами 0.24 с
+    with wave.open(str(wav_parts[0]), "rb") as first:
+        params = first.getparams()
+    pause_frames = int(params.framerate * 0.24)
+    silence = b"\x00" * (pause_frames * params.sampwidth * params.nchannels)
+    with wave.open(str(out_wav), "wb") as out:
+        out.setparams(params)
+        for idx, part in enumerate(wav_parts):
+            with wave.open(str(part), "rb") as src:
+                out.writeframes(src.readframes(src.getnframes()))
+            if idx < len(wav_parts) - 1:
+                out.writeframes(silence)
 
 
 def run(cmd: list[str]) -> None:
@@ -528,11 +583,10 @@ def main() -> None:
     total = 0.0
     concat_lines = []
     for i, text in enumerate(VOICEOVERS, start=1):
-        mp3 = audio_dir / f"voice{i}.mp3"
         wav = audio_dir / f"voice{i}.wav"
-        if not mp3.exists() or mp3.stat().st_size < 1000:
-            synth(text, mp3)
-        run([FFMPEG, "-y", "-i", str(mp3), "-ar", "48000", "-ac", "2", str(wav)])
+        if not wav.exists() or wav.stat().st_size < 10000:
+            print(f"TTS scene {i}...", flush=True)
+            synth(text, wav)
         raw_dur = wav_duration(wav)
         dur = raw_dur / TEMPO
         seg_dur = dur + 0.7
@@ -548,7 +602,7 @@ def main() -> None:
             "-c:a", "aac", "-b:a", "160k", "-shortest", str(seg),
         ])
         concat_lines.append(f"file '{seg.as_posix()}'")
-        script_lines.append(f"## Сцена {i} ({dur + 0.6:.1f} с)\n\n**Текст:** {text}\n")
+        script_lines.append(f"## Сцена {i} ({seg_dur:.1f} с)\n\n**Текст:** {text}\n")
         print(f"scene {i}: voice {dur:.1f}s -> {seg_dur:.1f}s")
     concat_file = WORK / "concat.txt"
     concat_file.write_text("\n".join(concat_lines), encoding="utf-8")

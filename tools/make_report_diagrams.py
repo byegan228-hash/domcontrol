@@ -240,7 +240,7 @@ def fig_1_1() -> None:
         w = d.textlength(text, font=f)
         d.text((cx - w / 2, 100), text, font=f, fill=ACCENT_DARK)
 
-    box(d, (60, 160, 560, 330), "Python + PySide6\n(основное приложение)", "Окна, формы, навигация, темы, QThread", fill=ACCENT_SOFT, outline=ACCENT, title_fill=INK, header_h=90, title_size=27)
+    box(d, (60, 160, 560, 330), "Python + PySide6\n(основное приложение)", "QtWebView/WebView2 · окно, настройки, загрузки", fill=ACCENT_SOFT, outline=ACCENT, title_fill=INK, header_h=90, title_size=27)
     box(d, (60, 390, 560, 550), "Веб-приложение React + PWA", "Браузер, мобильный интерфейс, Service Worker", fill=BLUE_SOFT, outline=BLUE, header_h=76, title_size=25)
     box(d, (60, 610, 560, 770), "Android-приложение (Java)", "WebView, ReceiptBridge, APK", fill=ORANGE_SOFT, outline=ORANGE, header_h=76, title_size=25)
     box(d, (60, 830, 560, 940), "Vercel CDN", "Сайт, APK и ZIP для скачивания", fill=GRAY_SOFT, header_h=44, title_size=21, body_size=20)
@@ -332,10 +332,10 @@ def fig_2_1() -> None:
 
     # clients
     box(d, (40, 95, 740, 440), "Основное приложение · Python 3 + PySide6", [
-        "main.py — вход, главное окно, 7 ролевых навигаций, темы, QThread",
-        "pages.py — 15 экранов: дашборд, заявки, финансы, парковка, уборка,",
-        "объявления, чат, пользователи, права, отчёты, ИИ-помощник",
-        "api.py — HTTP-клиент (urllib); theme.py — QSS; widgets.py — UI-компоненты",
+        "main.py — окно QtWebView/WebView2, настройки, загрузки, горячие клавиши",
+        "Единый веб-интерфейс DomControl внутри нативного окна PySide6",
+        "native_main.py, pages.py, api.py, theme.py, widgets.py —",
+        "резервный полностью нативный режим (--native)",
     ], fill=ACCENT_SOFT, outline=ACCENT, title_bg=ACCENT_DARK, title_fill=WHITE, title_size=25, body_size=19, header_h=50, body_align="left")
     box(d, (790, 95, 1260, 440), "Веб-версия · React 19 + TypeScript", [
         "Vite · PWA · Service Worker",
@@ -652,61 +652,54 @@ def fig_2_3() -> None:
 #  Figure 2.4 — Sequence diagram ИИ-запроса
 # ─────────────────────────────────────────────────────────────────────
 def fig_2_4() -> None:
-    W, H = 2100, 1280
+    W, H = 2050, 1250
     im = Image.new("RGB", (W, H), WHITE)
     d = ImageDraw.Draw(im)
     title(d, "Диаграмма последовательности запроса к ИИ-помощнику", W, 20, 38)
     parts = [
-        ("Пользователь", 150, (34, 43, 58)),
-        ("AiAssistantPage\n(PySide6)", 500, (78, 112, 48)),
-        ("AiWorker\n(QThread)", 860, (147, 181, 106)),
-        ("API /api/ai/chat\n(Neon Functions)", 1230, (66, 99, 199)),
-        ("Neon\nPostgreSQL", 1610, (66, 99, 199)),
-        ("Groq API\nQwen 3.8 27B", 1930, (183, 116, 27)),
+        ("Пользователь", 140, (34, 43, 58), 230),
+        ("Веб-интерфейс в QtWebView\n(Python + PySide6)", 500, (78, 112, 48), 330),
+        ("API /api/ai/chat\n(Neon Functions)", 1080, (66, 99, 199), 290),
+        ("Neon\nPostgreSQL", 1500, (66, 99, 199), 250),
+        ("Groq API\nQwen 3.8 27B", 1870, (183, 116, 27), 260),
     ]
-    for name, x, col in parts:
-        w = 270 if "\n" not in name else 250
-        if x > 1900:
-            w = 250
-        rect = (x - w // 2, 100, x + w // 2, 185)
+    for name, x, col, w in parts:
+        rect = (x - w // 2, 100, x + w // 2, 195)
         box(d, rect, lines=name, fill=WHITE, outline=col, body_fill=INK, body_size=21, radius=12, width=3)
-        d.line([(x, 185), (x, 1130)], fill=(160, 170, 184), width=3)
-        for yy in range(185, 1130, 26):
+        d.line([(x, 195), (x, 1110)], fill=(160, 170, 184), width=3)
+        for yy in range(195, 1110, 26):
             d.line([(x, yy), (x, yy + 12)], fill=(205, 212, 222), width=2)
 
     def msg(y, x1, x2, text, color=INK, dashed=False, num=None, offset=-32):
         arrow(d, (x1, y), (x2, y), color, 4, dashed=dashed)
         f = font(20, semi=True)
-        tw = d.textlength(text, font=f)
-        mx = (x1 + x2) / 2
         prefix = f"{num}. " if num else ""
         full = prefix + text
         tw = d.textlength(full, font=f)
+        mx = (x1 + x2) / 2
         d.text((mx - tw / 2, y + offset), full, font=f, fill=color)
 
-    msg(250, 150, 500, "Ввести вопрос и нажать «Отправить»", num=1)
-    # self call on assistant page
-    d.line([(500, 300), (620, 300), (620, 350), (500, 350)], fill=ACCENT_DARK, width=4)
-    arrow(d, (620, 350), (500, 350), ACCENT_DARK, 4)
-    d.text((640, 305), "2. Добавить сообщение пользователя,\n    отключить кнопку отправки", font=font(19, semi=True), fill=ACCENT_DARK)
-    msg(425, 500, 860, "start(): message, history", color=ACCENT_DARK, num=3)
-    msg(495, 860, 1230, "POST /api/ai/chat  (JWT, message, history, language)", color=BLUE, num=4)
-    msg(565, 1230, 1610, "bootstrap(user) — выборка данных по роли и ЖК", color=BLUE, num=5)
-    msg(635, 1610, 1230, "requests, bills, parking, cleaning, announcements, meters", color=BLUE, dashed=True, num=6, offset=18)
-    msg(715, 1230, 1930, "chat/completions: system + context + history", color=ORANGE, num=7)
-    msg(790, 1930, 1230, "reply (choices[0].message.content)", color=ORANGE, dashed=True, num=8, offset=18)
-    msg(870, 1230, 860, "{ reply, source: \"gateway\", model }", color=GREEN, dashed=True, num=9, offset=-32)
-    msg(955, 860, 500, "signal succeeded(result)", color=ACCENT_DARK, dashed=True, num=10)
-    msg(1025, 500, 150, "on_reply(): пузырь ответа + подпись источника", color=ACCENT_DARK, num=11)
+    msg(255, 140, 500, "Ввести вопрос и нажать «Отправить»", num=1)
+    # self call on web UI
+    d.line([(500, 305), (640, 305), (640, 355), (500, 355)], fill=ACCENT_DARK, width=4)
+    arrow(d, (640, 355), (500, 355), ACCENT_DARK, 4)
+    d.text((660, 292), "2. Добавить сообщение в чат,\n    отключить кнопку отправки", font=font(19, semi=True), fill=ACCENT_DARK)
+    msg(430, 500, 1080, "POST /api/ai/chat  (JWT, message, history, language)", color=BLUE, num=3)
+    msg(510, 1080, 1500, "bootstrap(user) — данные по роли и ЖК", color=BLUE, num=4)
+    msg(590, 1500, 1080, "requests, bills, parking, cleaning, announcements, meters", color=BLUE, dashed=True, num=5, offset=18)
+    msg(675, 1080, 1870, "chat/completions: system + context + history", color=ORANGE, num=6)
+    msg(755, 1870, 1080, "reply (choices[0].message.content)", color=ORANGE, dashed=True, num=7, offset=18)
+    msg(845, 1080, 500, "{ reply, source: \"gateway\", model }", color=GREEN, dashed=True, num=8, offset=-32)
+    msg(935, 500, 140, "Отрисовать ответ и подпись источника", color=ACCENT_DARK, num=9)
 
     # alt fragment
-    d.rectangle((760, 1060, 2080, 1190), outline=RED, width=3)
-    d.rectangle((760, 1060, 1010, 1098), fill=RED)
-    d.text((775, 1067), "alt  ошибка LLM", font=font(20, bold=True), fill=WHITE)
-    d.text((1025, 1070), "все провайдеры недоступны → localAiAssistant(message, data) → source = \"local\"", font=font(20, semi=True), fill=RED)
-    d.text((1025, 1105), "ответ возвращается пользователю; ключи провайдеров не передаются в клиент", font=font(19), fill=MUTED)
+    d.rectangle((760, 1030, 2020, 1160), outline=RED, width=3)
+    d.rectangle((760, 1030, 1000, 1068), fill=RED)
+    d.text((775, 1037), "alt  ошибка LLM", font=font(20, bold=True), fill=WHITE)
+    d.text((1022, 1040), "все провайдеры недоступны → localAiAssistant(message, data) → source = \"local\"", font=font(20, semi=True), fill=RED)
+    d.text((1022, 1075), "ответ возвращается в веб-интерфейс; ключи провайдеров не передаются в клиент", font=font(19), fill=MUTED)
     f = font(19, semi=True)
-    d.text((55, 1225), "Таймаут на провайдера — 20 с; в историю передаются последние 8 реплик; temperature = 0.3; max_tokens = 600", font=f, fill=MUTED)
+    d.text((55, 1195), "Таймаут на провайдера — 20 с; в историю передаются последние 8 реплик; temperature = 0.3; max_tokens = 600", font=f, fill=MUTED)
     im.save(OUT / "fig_2_4_sequence_ai.png")
 
 

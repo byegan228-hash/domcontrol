@@ -51,7 +51,7 @@ const DOWNLOADS: Record<
     name: "DomControl-Windows.zip",
     size: "49 МБ",
     title: "Приложение для Windows скачано",
-    note: "Распакуйте ZIP целиком в любую папку и запустите DomControl.exe. Основное приложение на Python + PySide6, Windows 10/11 x64. Для синхронизации с базой Neon нужен интернет.",
+    note: "Распакуйте ZIP целиком в любую папку и запустите DomControl.exe. Основное приложение на Python + PySide6 (QtWebView/WebView2), Windows 10/11 x64. Нужен Microsoft Edge WebView2 Runtime (в Windows 11 уже установлен) и интернет для синхронизации с базой Neon.",
   },
   html: {
     file: "DomControl.html",

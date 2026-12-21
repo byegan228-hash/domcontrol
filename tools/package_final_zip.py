@@ -26,7 +26,7 @@ EXCLUDE_NAMES = {
 SUBMISSION = """DOMCONTROL — ИТОГОВЫЙ ПРОЕКТ (Усик Евгений, ИС-24Б)
 
 Что внутри архива
-- python_app/ — основное приложение на Python 3 + PySide6 (исходный код, requirements.txt, README, build_exe.bat)
+- python_app/ — основное приложение на Python 3 + PySide6: QtWebView/WebView2 с единым веб-интерфейсом DomControl, резервный нативный режим (--native), requirements.txt, README, build_exe.py/bat
 - functions/api/index.ts, neon.ts — облачный API Neon Functions (TypeScript, Hono) и конфигурация Neon
 - src/, public/ — веб-версия React + TypeScript + Vite, PWA и установочные файлы
 - android/ — исходный код Android-приложения (Java, WebView, Gradle)
@@ -40,7 +40,9 @@ SUBMISSION = """DOMCONTROL — ИТОГОВЫЙ ПРОЕКТ (Усик Евге�
 Быстрый запуск основного приложения
     pip install -r python_app\\requirements.txt
     python python_app\\main.py
-или запустить run_python.bat. Готовая Windows-сборка: public/DomControl-Windows.zip (распаковать целиком, запустить DomControl.exe).
+или запустить run_python.bat. Резервный нативный режим: python python_app\\main.py --native.
+Готовая Windows-сборка: public/DomControl-Windows.zip (распаковать целиком, запустить DomControl.exe).
+Для Windows-приложения нужен системный Microsoft Edge WebView2 Runtime (в Windows 11 установлен по умолчанию).
 Android-сборка: public/DomControl-Android.apk.
 Сайт: https://domcontrol-chi.vercel.app
 GitHub: https://github.com/byegan228-hash/domcontrol

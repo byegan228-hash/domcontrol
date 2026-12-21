@@ -28,8 +28,8 @@ gradle assembleRelease --no-daemon
 ## Windows — основное приложение Python + PySide6
 
 1. Распакуйте `DomControl-Windows.zip` **целиком** в любую папку (рядом с `DomControl.exe` должна быть папка `_internal`).
-2. Запустите `DomControl.exe`.
-3. Требования: Windows 10/11 x64, интернет для синхронизации с общей базой Neon. Дополнительные библиотеки устанавливать не требуется.
+2. Запустите `DomControl.exe` — откроется окно PySide6 с единым веб-интерфейсом DomControl (QtWebView + Microsoft Edge WebView2).
+3. Требования: Windows 10/11 x64, Microsoft Edge WebView2 Runtime (в Windows 11 установлен по умолчанию; для Windows 10 при необходимости скачивается с сайта Microsoft), интернет для синхронизации с общей базой Neon. Тяжёлый Chromium в сборку не входит.
 
 Запуск из исходников:
 
@@ -37,6 +37,8 @@ gradle assembleRelease --no-daemon
 pip install -r python_app\requirements.txt
 python python_app\main.py
 ```
+
+Резервный полностью нативный режим PySide6: `python python_app\main.py --native`.
 
 Сборка EXE (PyInstaller):
 
@@ -55,7 +57,7 @@ build_exe.bat
    ```
 2. Скопировать `public\DomControl.html` в `android\app\src\main\assets\DomControl.html`.
 3. Пересобрать APK (см. выше).
-4. Для Windows-приложения на Python пересборка веб-версии не требуется: оно загружает данные через API.
+4. Основное приложение на Python + PySide6 загружает веб-интерфейс с сайта `https://domcontrol-chi.vercel.app/?native=windows` через WebView2, поэтому после публикации сайта на Vercel интерфейс обновляется автоматически без пересборки EXE. Пересборка EXE нужна только при изменении самой Python-оболочки.
 
 ## Подпись Android
 

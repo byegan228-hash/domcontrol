@@ -2,7 +2,7 @@
 
 **DomControl** — учебный IT-проект: платформа для управляющих компаний и жителей, объединяющая заявки, финансы, показания счётчиков, парковку, уборку, объявления, чат и ИИ-помощника.
 
-Основное приложение — настольный клиент на **Python 3 + PySide6 (Qt 6)**. Сайт (React + TypeScript + Vite) и Android-приложение (Java + WebView) являются дополнительными клиентами и работают с тем же облачным API и той же базой данных **Neon PostgreSQL**. ИИ-помощник использует **Groq API (Qwen 3.8 27B)** с резервным локальным ассистентом.
+Основное приложение — настольный клиент на **Python 3 + PySide6 (Qt 6)**: окно **QtWebView** с системным **Microsoft Edge WebView2** отображает единый веб-интерфейс DomControl (тот же дизайн, что на сайте и в прежней версии). Python-оболочка отвечает за окно, настройки, сессию, горячие клавиши, скачивание квитанций и сборку; резервный полностью нативный режим запускается с флагом `--native`. Сайт (React + TypeScript + Vite) и Android-приложение (Java + WebView) работают с тем же облачным API и той же базой данных **Neon PostgreSQL**. ИИ-помощник использует **Groq API (Qwen 3.8 27B)** с резервным локальным ассистентом.
 
 - Публичный сайт: **https://domcontrol-chi.vercel.app**
 - Облачный API: `https://br-plain-wildflower-bg4wvdcz-api.compute.c-9.eu-central-1.aws.neon.tech`
@@ -13,14 +13,14 @@
 
 ## 1. Быстрый запуск основного приложения (Python + PySide6)
 
-Требуется Python 3.10+ (проверено на Python 3.15).
+Требуется Python 3.10+ (проверено на Python 3.15) и системный Microsoft Edge WebView2 Runtime (в Windows 11 установлен по умолчанию, для Windows 10 при необходимости ставится с сайта Microsoft).
 
 ```bat
 pip install -r python_app\requirements.txt
 python python_app\main.py
 ```
 
-Или запустите `run_python.bat` в корне проекта — скрипт установит PySide6, если её нет, и откроет приложение.
+Или запустите `run_python.bat` в корне проекта — скрипт установит PySide6, если её нет, и откроет приложение. Резервный полностью нативный режим: `python python_app\main.py --native`.
 
 Готовая Windows-сборка: `DomControl-Windows.zip` (распаковать целиком и запустить `DomControl.exe`). Сборка из исходников:
 
@@ -29,7 +29,7 @@ cd python_app
 build_exe.bat
 ```
 
-Результат: `python_app\dist\DomControl\DomControl.exe`. Адрес API можно переопределить переменной окружения `DOMCONTROL_API_URL`.
+Результат: `python_app\dist\DomControl\DomControl.exe`. Адрес веб-интерфейса можно переопределить переменной окружения `DOMCONTROL_WEB_URL` (по умолчанию `https://domcontrol-chi.vercel.app/?native=windows`).
 
 Подробнее о приложении: [`python_app/README.md`](./python_app/README.md).
 
@@ -58,21 +58,23 @@ build_exe.bat
 - **ИИ-помощник**: `/api/ai/chat`, контекст из данных пользователя (заявки, счета, парковка, уборка, объявления, показания), каскад провайдеров Neon AI Gateway → Groq → OpenRouter → Gemini → локальный ассистент.
 - **Темы**: тёмная и светлая (мягкая шалфейная палитра), адаптация к небольшим экранам.
 - **Языки**: русский и казахский на сайте/в Android-версии; ИИ-помощник отвечает на русском или казахском.
-- **Сборки**: Python/PySide6 Windows-приложение, Android APK, веб-версия и автономный `DomControl.html`.
-- **Синхронизация**: SSE `/api/events` для веба, bootstrap-обновление в Python-приложении, общая база Neon.
+- **Сборки**: Python/PySide6 Windows-приложение (QtWebView/WebView2), Android APK, веб-версия и автономный `DomControl.html`.
+- **Синхронизация**: SSE `/api/events` для веба и веб-интерфейса в основном приложении, общая база Neon.
 
 ## 4. Структура проекта
 
 ```text
 python_app/            Основное приложение Python 3 + PySide6
-  main.py              Окно входа, главное окно, роли, темы, QThread
-  pages.py             Экраны и диалоги (15 разделов)
-  api.py               HTTP-клиент REST API
-  theme.py             Тёмная и светлая темы QSS
-  widgets.py           Общие UI-компоненты
+  main.py              Окно QtWebView/WebView2: веб-интерфейс, настройки, загрузки, горячие клавиши
+  native_main.py       Резервный полностью нативный режим (--native)
+  pages.py             Экраны и диалоги нативного режима (15 разделов)
+  api.py               HTTP-клиент REST API для нативного режима
+  theme.py             Тёмная и светлая темы QSS нативного режима
+  widgets.py           Общие UI-компоненты нативного режима
   assets/              Иконка приложения
   requirements.txt     Зависимости (PySide6)
-  build_exe.bat        Сборка EXE (PyInstaller)
+  build_exe.py         Сборка EXE (PyInstaller + WebView2-плагин QtWebView)
+  build_exe.bat        Запуск сборки одной командой
 
 functions/api/index.ts Облачный API (Neon Functions, TypeScript, Hono):
                        схема БД, seed, auth, CRUD, синхронизация, ИИ
