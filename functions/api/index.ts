@@ -544,6 +544,25 @@ async function version() {
   return String(result.rows[0].v);
 }
 
+const API_INFO = {
+  ok: true,
+  service: "DomControl API (Neon Functions)",
+  description: "Облачный REST API платформы DomControl для сайта, Android и приложения Python + PySide6",
+  health: "/api/health",
+  endpoints: {
+    login: "POST /api/auth/login",
+    bootstrap: "GET /api/bootstrap",
+    events: "GET /api/events?token=...",
+    ai: "POST /api/ai/chat",
+  },
+  site: "https://domcontrol-chi.vercel.app",
+  repository: "https://github.com/byegan228-hash/domcontrol",
+};
+
+app.get("/", (c) => c.json(API_INFO));
+app.get("/api", (c) => c.json(API_INFO));
+app.get("/api/", (c) => c.json(API_INFO));
+
 app.get("/api/health", async (c) => {
   await ready;
   const db = await pool.query("SELECT 1");
