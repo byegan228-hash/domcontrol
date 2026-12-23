@@ -9,6 +9,7 @@ interface BeforeInstallPromptEvent extends Event {
 
 type Platform = "installed" | "chrome" | "ios" | "safari" | "other";
 type DownloadKind = "android" | "windows" | "html";
+export type InstallButtonVariant = "sidebar" | "icon" | "banner" | "inline";
 
 function detectPlatform(): Platform {
   if (typeof window === "undefined") return "other";
@@ -66,8 +67,20 @@ const DOWNLOADS: Record<
  * «Скачать приложение»: показывает выбор Android / Windows, скачивает
  * установочный файл и объясняет, что делать дальше. Если браузер умеет
  * ставить PWA — доступна и обычная установка.
+ *
+ * Варианты кнопки:
+ * - sidebar — пункт в боковом меню (по умолчанию);
+ * - icon — компактная иконка в шапке мобильного приложения;
+ * - banner — заметная карточка на главном экране телефона;
+ * - inline — кнопка в настройках/профиле.
  */
-export function InstallButton({ collapsed = false }: { collapsed?: boolean }) {
+export function InstallButton({
+  collapsed = false,
+  variant = "sidebar",
+}: {
+  collapsed?: boolean;
+  variant?: InstallButtonVariant;
+}) {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(capturedPrompt);
   const [platform, setPlatform] = useState<Platform>(detectPlatform);
   const [chooserOpen, setChooserOpen] = useState(false);
@@ -98,15 +111,22 @@ export function InstallButton({ collapsed = false }: { collapsed?: boolean }) {
     setDownloaded(null);
   };
 
+  const openChooser = () => {
+    setDownloaded(null);
+    setChooserOpen(true);
+  };
+
   const download = (kind: DownloadKind) => {
     const info = DOWNLOADS[kind];
     const base = import.meta.env.BASE_URL || "/";
     const link = document.createElement("a");
     link.href = `${base}${info.file}`;
     link.download = info.name;
+    link.rel = "noopener";
+    link.style.display = "none";
     document.body.appendChild(link);
     link.click();
-    link.remove();
+    window.setTimeout(() => link.remove(), 1500);
     setDownloaded(kind);
   };
 
@@ -120,19 +140,47 @@ export function InstallButton({ collapsed = false }: { collapsed?: boolean }) {
     close();
   };
 
-  return (
-    <div className="install-wrap">
+  const trigger =
+    variant === "icon" ? (
+      <button
+        type="button"
+        className="mobile-install-icon"
+        onClick={openChooser}
+        title="Скачать приложение DomControl"
+        aria-label="Скачать приложение DomControl"
+      >
+        <Icon name="download" />
+      </button>
+    ) : variant === "banner" ? (
+      <button type="button" className="mobile-install-banner" onClick={openChooser}>
+        <span className="mobile-install-badge">
+          <Icon name="download" size={18} />
+        </span>
+        <span className="mobile-install-text">
+          <b>Скачать приложение</b>
+          <small>Android APK или Windows — та же база и данные</small>
+        </span>
+        <Icon name="chevron" size={16} />
+      </button>
+    ) : variant === "inline" ? (
+      <button type="button" className="btn secondary install-inline" onClick={openChooser}>
+        <Icon name="download" />
+        Скачать приложение
+      </button>
+    ) : (
       <button
         className={`system-link install-link ${collapsed ? "collapsed" : ""}`}
-        onClick={() => {
-          setDownloaded(null);
-          setChooserOpen(true);
-        }}
+        onClick={openChooser}
         title="Скачать приложение DomControl"
       >
         <Icon name="download" />
         {!collapsed && <span>Скачать приложение</span>}
       </button>
+    );
+
+  return (
+    <div className={`install-wrap install-${variant}${collapsed ? " collapsed" : ""}`}>
+      {trigger}
 
       {chooserOpen &&
         createPortal(

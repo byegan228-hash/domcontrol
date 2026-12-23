@@ -1,18 +1,11 @@
 import type { DemoAccount } from "../auth/accounts";
+import { saveFile } from "../lib/download";
 import { complexes } from "./demo";
 
 export interface ReceiptData {
   amount: number;
   period: string;
   rows: { name: string; amount: number }[];
-}
-
-declare global {
-  interface Window {
-    AndroidFiles?: {
-      saveReceipt: (base64: string, filename: string, mime: string) => void;
-    };
-  }
 }
 
 /**
@@ -73,27 +66,7 @@ export function printReceipt(user: DemoAccount | null, data: ReceiptData) {
 </html>`;
   if (typeof window === "undefined") return false;
 
-  // Android WebView: сохраняем через нативный мост в папку «Загрузки».
-  if (window.AndroidFiles?.saveReceipt) {
-    const bytes = new TextEncoder().encode(html);
-    let binary = "";
-    const chunk = 0x8000;
-    for (let i = 0; i < bytes.length; i += chunk) {
-      binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-    }
-    window.AndroidFiles.saveReceipt(btoa(binary), filename, "text/html");
-    return true;
-  }
-
-  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.rel = "noopener";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  // Android WebView — через нативный мост, iOS — «Поделиться», браузер/Windows — скачивание.
+  saveFile(filename, html, "text/html;charset=utf-8");
   return true;
 }

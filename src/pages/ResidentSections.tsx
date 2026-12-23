@@ -3,7 +3,7 @@ import { complexes } from "../data/demo";
 import { useAppStore } from "../store/AppStore";
 import type { RequestPriority, ServiceRequest } from "../types";
 import { Icon } from "../components/Icon";
-import { Badge } from "../components/ui";
+import { Badge, exportCurrentPage } from "../components/ui";
 import { ResidentModal } from "./ResidentHome";
 
 type CategoryIcon =
@@ -60,9 +60,14 @@ export function ResidentRequests({
           <h1>Мои заявки</h1>
           <p>Сломалось в квартире или в доме — сообщите нам, мастер придёт.</p>
         </div>
-        <button className="btn primary" onClick={onCreate}>
-          <Icon name="plus" /> Создать заявку
-        </button>
+        <div className="resident-hero-actions">
+          <button className="btn secondary" onClick={() => exportCurrentPage("Мои заявки")}>
+            <Icon name="download" /> Экспорт
+          </button>
+          <button className="btn primary" onClick={onCreate}>
+            <Icon name="plus" /> Создать заявку
+          </button>
+        </div>
       </header>
 
       <section className="resident-stat-row">

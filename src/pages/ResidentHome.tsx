@@ -5,6 +5,7 @@ import { billsForResident, currentBillFor, fallbackBill } from "../data/billing"
 import { useAppStore } from "../store/AppStore";
 import { roleNames } from "../localization/i18n";
 import { Icon } from "../components/Icon";
+import { InstallButton } from "../components/InstallButton";
 import { printReceipt } from "../data/receipt";
 import { PaymentModal } from "../components/PaymentModal";
 import { StatusBadge } from "../components/ui";
@@ -393,6 +394,13 @@ export function ResidentProfile({
               Қазақша
             </button>
           </div>
+        </div>
+        <div className="resident-setting-row">
+          <div>
+            <b>Приложение</b>
+            <span>Android APK или Windows — та же база и данные</span>
+          </div>
+          <InstallButton variant="inline" />
         </div>
         <p className="resident-hint">
           Настройки сохраняются на этом устройстве и применяются ко всем разделам.

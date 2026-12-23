@@ -32,7 +32,7 @@ SUBMISSION = """DOMCONTROL — ИТОГОВЫЙ ПРОЕКТ (Усик Евге�
 - android/ — исходный код Android-приложения (Java, WebView, Gradle)
 - database/ — SQL-экспорт рабочей базы Neon (схема, данные, полный дамп)
 - docs/report/ — итоговый индивидуальный отчёт .docx
-- docs/DomControl_IT_project_video.mp4 — итоговый видеоролик (3 мин 15 с)
+- docs/DomControl_IT_project_video.mp4 — итоговый видеоролик (2 мин 15 с)
 - docs/video_script.md — сценарий видеоролика
 - docs/final-report-assets/ — диаграммы и скриншоты отчёта
 - README.md, run_python.bat, .env.example — инструкции по запуску

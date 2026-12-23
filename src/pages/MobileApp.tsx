@@ -1,5 +1,6 @@
 ﻿import { useState } from "react";
 import { Icon, type IconName } from "../components/Icon";
+import { InstallButton } from "../components/InstallButton";
 import { useAppStore } from "../store/AppStore";
 import { billsForResident, fallbackBill } from "../data/billing";
 import {
@@ -67,10 +68,13 @@ export function MobileApp({ onClose }: { onClose: () => void }) {
             </div>
             <b>DomControl</b>
           </div>
-          <button onClick={() => setPage("notifications")}>
-            <Icon name="bell" />
-            {notifications.some((item) => !item.read) && <i />}
-          </button>
+          <div className="mobile-header-actions">
+            <InstallButton variant="icon" />
+            <button onClick={() => setPage("notifications")} aria-label="Уведомления">
+              <Icon name="bell" />
+              {notifications.some((item) => !item.read) && <i />}
+            </button>
+          </div>
         </header>
         <main className={page !== "home" ? "resident-page-host" : undefined}>
           {page === "home" && (
@@ -194,6 +198,7 @@ function MobileHome({
         <Quick icon="message" text="Сообщения" onClick={() => setPage("messages")} />
         <Quick icon="bolt" text="ИИ-помощник" onClick={() => setPage("ai")} />
       </div>
+      <InstallButton variant="banner" />
       <div className="mobile-howto">
         <h3 className="mobile-section-title">Просто и по делу</h3>
         <p>

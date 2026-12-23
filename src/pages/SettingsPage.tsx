@@ -7,6 +7,7 @@ import { Badge, PageHeader } from "../components/ui";
 import { ResidentModal } from "./ResidentHome";
 import { InstallButton, OfflineBadge } from "../components/InstallButton";
 import { exportBackup, importBackup } from "../store/AppStore";
+import { saveFile } from "../lib/download";
 
 /**
  * Настройки учётной записи: профиль, тема, язык, безопасность.
@@ -337,13 +338,8 @@ export function OfflineSection() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const saveBackup = () => {
-    const blob = new Blob([exportBackup()], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `domcontrol-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
+    const filename = `domcontrol-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    saveFile(filename, exportBackup(), "application/json");
     setMessage("Резервная копия сохранена в загрузки");
   };
 

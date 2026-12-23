@@ -3,6 +3,7 @@ import { useAppStore } from "../store/AppStore";
 import { Icon } from "../components/Icon";
 import { Badge, KpiCard, PageHeader } from "../components/ui";
 import { complexes, employees } from "../data/demo";
+import { saveFile } from "../lib/download";
 
 const money = (value: number) => `${Math.round(value).toLocaleString("ru-RU")} ₸`;
 
@@ -14,14 +15,8 @@ const formatDate = (value: string) => {
 function downloadCsv(name: string, rows: (string | number)[][]) {
   const csv = rows
     .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(";"))
-    .join("\n");
-  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  URL.revokeObjectURL(url);
+    .join("\r\n");
+  saveFile(name, "\uFEFF" + csv, "text/csv;charset=utf-8");
 }
 
 /** Отчёты: реальные показатели из заявок, счетов и инфраструктуры. */

@@ -81,19 +81,30 @@ public class MainActivity extends Activity {
 
         webView.addJavascriptInterface(new ReceiptBridge(), "AndroidFiles");
         webView.setWebChromeClient(new WebChromeClient());
-        webView.loadUrl("https://appassets.androidplatform.net/assets/DomControl.html?native=android&v=4");
+        webView.loadUrl("https://appassets.androidplatform.net/assets/DomControl.html?native=android&v=5");
     }
 
-    /** Сохранение чека/файла из WebView в «Загрузки» без новых вкладок. */
+    /** Сохранение чека, CSV-экспорта и других файлов из WebView в «Загрузки». */
     private class ReceiptBridge {
         @JavascriptInterface
+        public void saveFile(String base64, String filename, String mime) {
+            saveToDownloads(base64, filename, mime, "Файл сохранён в папку «Загрузки»: ");
+        }
+
+        @JavascriptInterface
         public void saveReceipt(String base64, String filename, String mime) {
+            saveToDownloads(base64, filename, mime, "Чек сохранён в папку «Загрузки»: ");
+        }
+
+        private void saveToDownloads(String base64, String filename, String mime, String prefix) {
+            String safeName = filename == null ? "domcontrol.txt" : filename.replaceAll("[\\\\/:*?\"<>|]", "_");
+            String safeMime = (mime == null || mime.isEmpty()) ? "application/octet-stream" : mime;
             try {
                 byte[] data = Base64.decode(base64, Base64.DEFAULT);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     ContentValues values = new ContentValues();
-                    values.put(MediaStore.Downloads.DISPLAY_NAME, filename);
-                    values.put(MediaStore.Downloads.MIME_TYPE, mime);
+                    values.put(MediaStore.Downloads.DISPLAY_NAME, safeName);
+                    values.put(MediaStore.Downloads.MIME_TYPE, safeMime);
                     values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
                     Uri uri = getContentResolver().insert(
                             MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
@@ -106,19 +117,19 @@ public class MainActivity extends Activity {
                     File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
                     if (dir == null) dir = getFilesDir();
                     if (!dir.exists()) dir.mkdirs();
-                    File file = new File(dir, filename);
+                    File file = new File(dir, safeName);
                     try (FileOutputStream out = new FileOutputStream(file)) {
                         out.write(data);
                     }
                 }
                 runOnUiThread(() -> Toast.makeText(
                         MainActivity.this,
-                        "Чек сохранён в папку «Загрузки»: " + filename,
+                        prefix + safeName,
                         Toast.LENGTH_LONG).show());
             } catch (Exception error) {
                 runOnUiThread(() -> Toast.makeText(
                         MainActivity.this,
-                        "Не удалось сохранить чек: " + error.getMessage(),
+                        "Не удалось сохранить файл: " + error.getMessage(),
                         Toast.LENGTH_LONG).show());
             }
         }

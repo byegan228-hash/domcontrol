@@ -928,6 +928,32 @@
   background: #1e2a14;
   color: var(--accent);
 }
+:root[data-theme="dark"] .mobile-device > header .mobile-install-icon {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--accent);
+}
+:root[data-theme="dark"] .mobile-device > header .mobile-install-icon:hover {
+  background: var(--surface-3);
+}
+:root[data-theme="dark"] .mobile-install-banner {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+:root[data-theme="dark"] .mobile-install-badge {
+  background: #1e2a14;
+  color: var(--accent);
+}
+:root[data-theme="dark"] .mobile-install-text b {
+  color: var(--text);
+}
+:root[data-theme="dark"] .mobile-install-text small {
+  color: var(--text-2);
+}
+:root[data-theme="dark"] .mobile-install-banner > svg {
+  color: var(--text-3);
+}
 
 
 /* Мобильная версия: мелочи */
