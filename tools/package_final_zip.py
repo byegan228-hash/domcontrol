@@ -21,6 +21,7 @@ EXCLUDE_REL_DIRS = {
 }
 EXCLUDE_NAMES = {
     ".env.local", ".env", "cloudflared.exe", "local.properties", "keystore.properties",
+    "domcontrol-release.keystore",
 }
 
 SUBMISSION = """DOMCONTROL — ИТОГОВЫЙ ПРОЕКТ (Усик Евгений, ИС-24Б)
@@ -65,7 +66,7 @@ def excluded(rel: Path) -> bool:
     rel_posix = rel.as_posix()
     if any(rel_posix == d or rel_posix.startswith(d + "/") for d in EXCLUDE_REL_DIRS):
         return True
-    if rel.name in EXCLUDE_NAMES or rel.suffix in {".pyc", ".pyo"} or rel.name.endswith(".spec"):
+    if rel.name in EXCLUDE_NAMES or rel.suffix.lower() in {".pyc", ".pyo", ".keystore", ".jks"} or rel.name.endswith(".spec"):
         return True
     return False
 
