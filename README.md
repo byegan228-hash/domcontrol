@@ -153,7 +153,7 @@ build_exe.bat
 ## 7. Итоговые материалы
 
 - Отчёт `.docx`: `docs/report/Усик_Евгений_ИС-24Б_Backend_Отчет.docx` (39 страниц: 29 страниц основного текста и 10 страниц приложений; содержание обновлено, стили Times New Roman 14 пт)
-- Видеоролик: `docs/DomControl_IT_project_video.mp4` (2 мин 15 с, 1920×1080, озвучка)
+- Видеоролик: `docs/DomControl_IT_project_video.mp4` (2 мин 26 с, 1920×1080, мужская озвучка)
 - Исходный код, схема БД, инструкции: репозиторий GitHub https://github.com/byegan228-hash/domcontrol
 - Установочные файлы: `public/DomControl-Android.apk` (версия 1.1.3), `public/DomControl-Windows.zip`, `public/DomControl.html`
 - Итоговый архив проекта: `DomControl-Final-Project.zip` (собирается `python tools\package_final_zip.py`)
