@@ -28,8 +28,11 @@ from PySide6.QtGui import QDesktopServices, QIcon, QKeySequence, QShortcut
 from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox, QWidget
 from PySide6.QtWebView import QWebView, QWebViewLoadingInfo, QWebViewSettings
 
+from updater import UpdateChecker, apply_update
+
 ORG_NAME = "DomControl"
 APP_NAME = "DomControl Desktop"
+APP_VERSION = "1.1.4"
 DEFAULT_URL = "https://domcontrol-chi.vercel.app/?native=windows"
 
 
@@ -75,6 +78,7 @@ class DomControlWindow(QMainWindow):
         self._error_box_open = False
         self._last_download_token = ""
         self._download_checks: list[dict] = []
+        self._update_checker: UpdateChecker | None = None
 
         # Явно задаём стандартную рамку Windows: заголовок, свернуть, развернуть, закрыть.
         self.setWindowFlags(
@@ -130,6 +134,9 @@ class DomControlWindow(QMainWindow):
         self.raise_()
         self.activateWindow()
         QTimer.singleShot(80, self.load)
+        # Автообновление EXE: проверяем app-version.json только у собранного приложения.
+        if getattr(sys, "frozen", False) and os.getenv("DOMCONTROL_NO_UPDATE") != "1":
+            QTimer.singleShot(2500, self._check_updates)
 
     # ── Горячие клавиши ─────────────────────────────────────────────
     def _install_shortcuts(self) -> None:
@@ -376,9 +383,60 @@ class DomControlWindow(QMainWindow):
             self.is_fullscreen = True
             self.showFullScreen()
 
+    # ── Автообновление приложения ───────────────────────────────────
+    def _check_updates(self) -> None:
+        if self._update_checker is not None and self._update_checker.isRunning():
+            return
+        self._update_checker = UpdateChecker(APP_VERSION)
+        self._update_checker.update_available.connect(self._on_update_available)
+        self._update_checker.start()
+
+    def _on_update_available(self, info: dict) -> None:
+        version = str(info.get("version") or "")
+        path = str(info.get("path") or "")
+        if not version or not path:
+            return
+        box = QMessageBox(self)
+        box.setWindowTitle("DomControl — обновление")
+        box.setIcon(QMessageBox.Icon.Information)
+        box.setText(f"Доступна новая версия DomControl {version}.")
+        box.setInformativeText(
+            "Обновить приложение сейчас? Оно перезапустится автоматически, вход и данные сохранятся."
+        )
+        update_btn = box.addButton("Обновить", QMessageBox.ButtonRole.AcceptRole)
+        box.addButton("Позже", QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(update_btn)
+        box.exec()
+        if box.clickedButton() != update_btn:
+            try:
+                Path(path).unlink(missing_ok=True)
+            except Exception:
+                pass
+            return
+        if apply_update(path):
+            self.save_geometry()
+            app = QApplication.instance()
+            if app is not None:
+                app.quit()
+        else:
+            QMessageBox.warning(
+                self,
+                "DomControl",
+                "Не удалось запустить обновление. Попробуйте перезапустить приложение позже.",
+            )
+            try:
+                Path(path).unlink(missing_ok=True)
+            except Exception:
+                pass
+
     def closeEvent(self, event) -> None:  # noqa: N802
         self.save_geometry()
         self._download_timer.stop()
+        if self._update_checker is not None and self._update_checker.isRunning():
+            self._update_checker.requestInterruption()
+            if not self._update_checker.wait(1500):
+                self._update_checker.terminate()
+                self._update_checker.wait(500)
         super().closeEvent(event)
 
 

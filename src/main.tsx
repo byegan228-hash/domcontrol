@@ -22,6 +22,31 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   </React.StrictMode>,
 );
 
+// Автообновление интерфейса: при новой сборке на сервере страница сама
+// перезагружается и подхватывает новые кнопки/экраны без переустановки
+// приложения (работает в браузере, Windows-приложении и Android WebView).
+async function readBuildVersion(): Promise<string> {
+  try {
+    const response = await fetch(`/version.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!response.ok) return "";
+    const data = (await response.json()) as { build?: string };
+    return String(data.build ?? "");
+  } catch {
+    return "";
+  }
+}
+
+void (async () => {
+  const initial = await readBuildVersion();
+  if (!initial) return;
+  window.setInterval(async () => {
+    const current = await readBuildVersion();
+    if (current && current !== initial) {
+      window.location.reload();
+    }
+  }, 30000);
+})();
+
 // Офлайн-приложение: service worker кэширует оболочку и все файлы, чтобы
 // DomControl запускался без интернета и с рабочего стола, и с телефона.
 if ("serviceWorker" in navigator) {

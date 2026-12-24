@@ -18,6 +18,7 @@ args = [
     "--icon", str(ROOT / "assets" / "domcontrol.ico"),
     "--add-data", f"{ROOT / 'assets'};assets",
     "--hidden-import", "PySide6.QtWebView",
+    "--hidden-import", "updater",
     "--hidden-import", "native_main",
     "--hidden-import", "pages",
     "--hidden-import", "api",

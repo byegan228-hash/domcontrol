@@ -88,6 +88,14 @@ const targetDist = path.join(dist, "DomControl.html");
 const targetPublic = path.join(publicDir, "DomControl.html");
 fs.writeFileSync(targetDist, html, "utf8");
 fs.writeFileSync(targetPublic, html, "utf8");
+
+// Метка сборки для автообновления интерфейса (main.tsx опрашивает version.json
+// и перезагружает страницу, когда на сервере появилась новая сборка).
+fs.writeFileSync(
+  path.join(dist, "version.json"),
+  JSON.stringify({ app: "DomControl", build: new Date().toISOString() }, null, 2) + "\n",
+  "utf8",
+);
 console.log(
   `Standalone: dist/DomControl.html (${(Buffer.byteLength(html) / 1024 / 1024).toFixed(2)} МБ)`,
 );

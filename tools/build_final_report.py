@@ -903,7 +903,7 @@ def build_appendices() -> None:
     bullet("`functions/api/index.ts` — облачный API на Neon Functions (TypeScript, Hono): схема БД, seed, аутентификация, CRUD, синхронизация, ИИ-эндпоинт и каскад провайдеров.")
     bullet("`src/` — веб-версия на React + TypeScript + Vite (7 ролей, мобильный интерфейс жителя, RU/KZ, тёмная и светлая темы, Service Worker, экспорт CSV).")
     bullet("`android/` — Android-приложение (Java, WebView, нативный мост `AndroidFiles`: сохранение квитанций, CSV-экспорта и резервных копий в «Загрузки»).")
-    bullet("`public/` — установочные файлы `DomControl-Android.apk` (версия 1.1.3), `DomControl.exe` (единый исполняемый файл для Windows, ~49 МБ), `DomControl.html`; копии сборок хранятся в `release/`.")
+    bullet("`public/` — установочные файлы `DomControl-Android.apk` (версия 1.1.4), `DomControl.exe` (единый исполняемый файл для Windows, ~49 МБ), `DomControl.html`; копии сборок хранятся в `release/`.")
     bullet("`docs/` — диаграммы и материалы отчёта (`docs/final-report-assets/`, `docs/report/`), итоговый видеоролик `docs/DomControl_IT_project_video.mp4` и сценарий `docs/video_script.md`.")
     bullet("`database/` — SQL-экспорт рабочей базы Neon: `domcontrol_schema.sql`, `domcontrol_data.sql`, `domcontrol_full.sql`.")
     bullet("`python_app/README.md` и корневой `README.md` — инструкции по запуску, сборке и развёртыванию; `run_python.bat` — запуск основного приложения из исходников.")

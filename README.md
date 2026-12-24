@@ -155,10 +155,17 @@ build_exe.bat
 - Отчёт `.docx`: `docs/report/Усик_Евгений_ИС-24Б_Backend_Отчет.docx` (39 страниц: 29 страниц основного текста и 10 страниц приложений; содержание обновлено, стили Times New Roman 14 пт)
 - Видеоролик: `docs/DomControl_IT_project_video.mp4` (2 мин 12 с, 1920×1080, озвучка ElevenLabs — голос George)
 - Исходный код, схема БД, инструкции: репозиторий GitHub https://github.com/byegan228-hash/domcontrol
-- Установочные файлы: `public/DomControl-Android.apk` (версия 1.1.3), `public/DomControl.exe` (единый EXE для Windows, ~49 МБ), `public/DomControl.html`
+- Установочные файлы: `public/DomControl-Android.apk` (версия 1.1.4), `public/DomControl.exe` (единый EXE для Windows, ~49 МБ), `public/DomControl.html`
 - Итоговый архив проекта: `DomControl-Final-Project.zip` (собирается `python tools\package_final_zip.py`)
 
-## 8. Примечания
+## 8. Автообновление приложений (без переустановки)
+
+- **Веб-интерфейс (сайт, Windows-приложение, Android):** при каждой сборке создаётся `version.json`; страница проверяет его каждые 30 секунд и сама перезагружается при выходе новой версии. Изменения кнопок, экранов, стилей и логики интерфейса появляются без переустановки приложений.
+- **Windows `DomControl.exe`:** при запуске проверяет `https://domcontrol-chi.vercel.app/app-version.json`. Если там новая версия — скачивает новый EXE, проверяет SHA-256, предлагает «Обновить», сам заменяет файл и перезапускается. Вход и настройки сохраняются.
+- **Android `DomControl-Android.apk`:** интерфейс загружается с сайта (локальная копия в `assets` используется только как офлайн-резерв), поэтому изменения интерфейса приходят сразу. При выходе новой версии APK приложение проверяет `app-version.json` и предлагает скачать и установить обновление поверх старой версии с сохранением данных.
+- **Как выпустить обновление:** изменить `APP_VERSION` в `python_app\main.py` и/или `versionCode`/`versionName` в `android\app\build.gradle.kts`; собрать `DomControl.exe` (`python_app\build_exe.bat`) и/или APK (`gradle assembleRelease`); скопировать сборки в `public\`; выполнить `python tools\write_app_version.py`; задеплоить сайт (`vercel --prod --yes`). Для изменения только интерфейса достаточно `npm run build` и `vercel --prod --yes`.
+
+## 9. Примечания
 
 - Платежи выполняются в демонстрационном режиме (без реального эквайринга).
 - Для синхронизации данных и работы ИИ-помощника требуется интернет.

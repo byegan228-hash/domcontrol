@@ -1,6 +1,7 @@
 package kz.domcontrol.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.graphics.Color;
@@ -12,22 +13,39 @@ import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.View;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebChromeClient;
+import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 
 import androidx.webkit.WebViewAssetLoader;
-import androidx.webkit.WebViewClientCompat;
 
 public class MainActivity extends Activity {
+    // Основной режим: интерфейс загружается с сайта DomControl, поэтому любые
+    // изменения (новые кнопки, экраны, стили) приходят сразу после деплоя сайта
+    // без переустановки APK. Локальная копия в assets используется как офлайн-резерв.
+    private static final String REMOTE_URL = "https://domcontrol-chi.vercel.app/?native=android&v=6";
+    private static final String LOCAL_URL = "https://appassets.androidplatform.net/assets/DomControl.html?native=android&v=6";
+    private static final String MANIFEST_URL = "https://domcontrol-chi.vercel.app/app-version.json";
+    private static final String APK_URL = "https://domcontrol-chi.vercel.app/DomControl-Android.apk";
+
     private WebView webView;
+    private boolean localFallback = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,7 +76,7 @@ public class MainActivity extends Activity {
                 .addPathHandler("/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
 
-        webView.setWebViewClient(new WebViewClientCompat() {
+        webView.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return assetLoader.shouldInterceptRequest(request.getUrl());
@@ -67,7 +85,9 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
-                if ("appassets.androidplatform.net".equals(url.getHost())) {
+                String host = url.getHost();
+                if ("domcontrol-chi.vercel.app".equals(host)
+                        || "appassets.androidplatform.net".equals(host)) {
                     return false;
                 }
                 try {
@@ -77,11 +97,64 @@ public class MainActivity extends Activity {
                 }
                 return true;
             }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                // Нет интернета или сайт недоступен — открываем встроенную офлайн-копию.
+                if (request != null && request.isForMainFrame() && !localFallback) {
+                    localFallback = true;
+                    view.loadUrl(LOCAL_URL);
+                }
+            }
         });
 
         webView.addJavascriptInterface(new ReceiptBridge(), "AndroidFiles");
         webView.setWebChromeClient(new WebChromeClient());
-        webView.loadUrl("https://appassets.androidplatform.net/assets/DomControl.html?native=android&v=5");
+        webView.loadUrl(REMOTE_URL);
+        checkForUpdates();
+    }
+
+    /** Автообновление APK: проверяем app-version.json и предлагаем установить новую версию. */
+    private void checkForUpdates() {
+        new Thread(() -> {
+            try {
+                URL url = new URL(MANIFEST_URL + "?t=" + System.currentTimeMillis());
+                HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+                connection.setConnectTimeout(8000);
+                connection.setReadTimeout(8000);
+                connection.setRequestProperty("User-Agent", "DomControl-Android/" + BuildConfig.VERSION_NAME);
+                connection.setRequestProperty("Cache-Control", "no-cache");
+                if (connection.getResponseCode() != 200) return;
+                StringBuilder body = new StringBuilder();
+                try (BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) body.append(line);
+                }
+                connection.disconnect();
+                JSONObject android = new JSONObject(body.toString()).optJSONObject("android");
+                if (android == null) return;
+                int code = android.optInt("versionCode", BuildConfig.VERSION_CODE);
+                if (code <= BuildConfig.VERSION_CODE) return;
+                final String versionName = android.optString("versionName", "");
+                final String apkUrl = android.optString("url", APK_URL);
+                runOnUiThread(() -> new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("Доступно обновление DomControl")
+                        .setMessage("Новая версия " + versionName
+                                + " уже доступна. Скачать и установить обновление? Вход и данные сохранятся.")
+                        .setPositiveButton("Обновить", (dialog, which) -> {
+                            try {
+                                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl)));
+                            } catch (Exception ignored) {
+                                // браузер не найден
+                            }
+                        })
+                        .setNegativeButton("Позже", null)
+                        .show());
+            } catch (Exception ignored) {
+                // нет интернета или манифест недоступен — продолжаем работу
+            }
+        }).start();
     }
 
     /** Сохранение чека, CSV-экспорта и других файлов из WebView в «Загрузки». */

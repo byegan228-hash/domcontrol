@@ -43,6 +43,7 @@ SUBMISSION = """DOMCONTROL — ИТОГОВЫЙ ПРОЕКТ (Усик Евге�
     python python_app\\main.py
 или запустить run_python.bat. Резервный нативный режим: python python_app\\main.py --native.
 Готовая Windows-сборка: public/DomControl.exe — один исполняемый файл (~49 МБ), запускается двойным щелчком без установки и распаковки.
+Автообновление: интерфейс обновляется с сайта автоматически; EXE и APK при запуске проверяют public/app-version.json и предлагают установить новую версию без переустановки.
 Для Windows-приложения нужен системный Microsoft Edge WebView2 Runtime (в Windows 11 установлен по умолчанию) и интернет для синхронизации с общей базой Neon.
 Android-сборка: public/DomControl-Android.apk.
 Сайт: https://domcontrol-chi.vercel.app

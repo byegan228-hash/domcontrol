@@ -1,0 +1,18 @@
+{
+  "app": "DomControl",
+  "updated": "2026-12-24T01:17:20Z",
+  "windows": {
+    "version": "1.1.4",
+    "url": "https://domcontrol-chi.vercel.app/DomControl.exe",
+    "sha256": "14bc62a86ba9b486608029a11be2427dea4e069e5b1fcee88a0d322a42b9612b",
+    "size": 48931138,
+    "notes": "Автообновление, единый EXE без установки, синхронизация с базой Neon."
+  },
+  "android": {
+    "versionCode": 6,
+    "versionName": "1.1.4",
+    "url": "https://domcontrol-chi.vercel.app/DomControl-Android.apk",
+    "sha256": "cf7bc058598decc7b3bb50a1752686d6d61a3e48da0a40f16f993f1e737c02d7",
+    "size": 3514628
+  }
+}
