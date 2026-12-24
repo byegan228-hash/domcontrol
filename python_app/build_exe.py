@@ -13,7 +13,7 @@ PLUGIN = PKG / "plugins" / "webview" / "qtwebview_webview2.dll"
 
 args = [
     sys.executable, "-m", "PyInstaller",
-    "--noconfirm", "--clean", "--windowed",
+    "--noconfirm", "--clean", "--onefile", "--windowed",
     "--name", "DomControl",
     "--icon", str(ROOT / "assets" / "domcontrol.ico"),
     "--add-data", f"{ROOT / 'assets'};assets",

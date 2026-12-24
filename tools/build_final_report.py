@@ -718,7 +718,7 @@ app.post("/api/ai/chat", async (c) => {
 });
 """)
     add_figure("python_resident_ai.png", "Рисунок 2.5 – ИИ-помощник: запрос жителя и ответ нейросети Groq", 8.8)
-    req(17, "Кроссплатформенные сборки и публикация", "Основное приложение на Python + PySide6 (QtWebView + WebView2, без Chromium) собрано PyInstaller (`DomControl.exe` и `_internal`) в `DomControl-Windows.zip` (~49 МБ) [[pyinstaller]]; Android-версия — Gradle в `DomControl-Android.apk` (~3,5 МБ). Сайт и установочные файлы опубликованы на Vercel: " + SITE_URL + " [[vercel]]; API — " + API_URL + ". Ссылки встроены в интерфейс и ведут на GitHub (приложение Г).")
+    req(17, "Кроссплатформенные сборки и публикация", "Основное приложение на Python + PySide6 (QtWebView + WebView2, без Chromium) собрано PyInstaller в один исполняемый файл `DomControl.exe` (~49 МБ, режим `--onefile`, без установки и папки `_internal`) [[pyinstaller]]; Android-версия — Gradle в `DomControl-Android.apk` (~3,5 МБ). Сайт и установочные файлы опубликованы на Vercel: " + SITE_URL + " [[vercel]]; API — " + API_URL + ". Ссылки встроены в интерфейс и ведут на GitHub (приложение Г).")
 
 
 def build_chapter2_rest() -> None:
@@ -751,7 +751,7 @@ def build_chapter2_rest() -> None:
             ["4", "Житель меняет чужой счёт или права", "Доступ запрещён", "Сервер возвращает 401 / 403", "Успешно"],
             ["5", "Право роли в матрице", "Сохранение в БД и UI", "Сохраняется после перезагрузки", "Успешно"],
             ["6", "Вопрос ИИ: «Сколько открытых заявок?»", "Ответ по данным пользователя", "«У вас 1 активная заявка», source = gateway", "Успешно"],
-            ["7", "Запуск DomControl.exe, APK, экспорт", "Окно входа; файлы доступны; CSV скачивается", "Запуск успешен; APK 3,5 МБ, ZIP 49 МБ, HTTP 200; CSV сохраняется", "Успешно"],
+            ["7", "Запуск DomControl.exe, APK, экспорт", "Окно входа; файлы доступны; CSV скачивается", "Запуск успешен; APK 3,5 МБ, EXE 49 МБ, HTTP 200; CSV сохраняется", "Успешно"],
         ],
         [0.8, 4.0, 3.4, 5.7, 2.2],
         font_size=12,
@@ -859,8 +859,8 @@ def build_appendices() -> None:
 
     # Приложение В
     heading1("ПРИЛОЖЕНИЕ В – ИНСТРУКЦИЯ ПОЛЬЗОВАТЕЛЯ")
-    para("**Запуск основного приложения.** Распаковать архив `DomControl-Windows.zip` целиком в любую папку (рядом с `DomControl.exe` должна находиться папка `_internal`) и запустить `DomControl.exe`. Приложение на Python + PySide6 открывает единый веб-интерфейс DomControl в QtWebView/WebView2; требуется системный компонент Microsoft Edge WebView2 Runtime (в Windows 11 установлен по умолчанию). Для запуска из исходного кода требуется Python 3.10+: выполнить `pip install -r python_app\\requirements.txt`, затем `python python_app\\main.py`. Резервный полностью нативный режим: `python python_app\\main.py --native`. Для сборки EXE используется `python_app\\build_exe.bat`.")
-    para("**Веб-версия и Android.** Сайт доступен по адресу " + SITE_URL + ". Кнопка «Скачать приложение» открывает выбор Android APK или Windows ZIP. APK устанавливается на Android 7.0+ с разрешением установки из неизвестных источников.")
+    para("**Запуск основного приложения.** Запустить `DomControl.exe` двойным щелчком — установка и распаковка не требуются (единый исполняемый файл PyInstaller `--onefile`, ~49 МБ). Приложение на Python + PySide6 открывает единый веб-интерфейс DomControl в QtWebView/WebView2; требуется системный компонент Microsoft Edge WebView2 Runtime (в Windows 11 установлен по умолчанию) и интернет для синхронизации с базой Neon. Для запуска из исходного кода требуется Python 3.10+: выполнить `pip install -r python_app\\requirements.txt`, затем `python python_app\\main.py`. Резервный полностью нативный режим: `python python_app\\main.py --native`. Для сборки EXE используется `python_app\\build_exe.bat`.")
+    para("**Веб-версия и Android.** Сайт доступен по адресу " + SITE_URL + ". Кнопка «Скачать приложение» открывает выбор Android APK или Windows EXE (`DomControl.exe`). APK устанавливается на Android 7.0+ с разрешением установки из неизвестных источников.")
     para("**Демо-аккаунты.** На экране входа основного приложения и на сайте предусмотрен быстрый вход по ролям:")
     add_table(
         "Таблица В.1 – Демо-аккаунты DomControl",
@@ -903,7 +903,7 @@ def build_appendices() -> None:
     bullet("`functions/api/index.ts` — облачный API на Neon Functions (TypeScript, Hono): схема БД, seed, аутентификация, CRUD, синхронизация, ИИ-эндпоинт и каскад провайдеров.")
     bullet("`src/` — веб-версия на React + TypeScript + Vite (7 ролей, мобильный интерфейс жителя, RU/KZ, тёмная и светлая темы, Service Worker, экспорт CSV).")
     bullet("`android/` — Android-приложение (Java, WebView, нативный мост `AndroidFiles`: сохранение квитанций, CSV-экспорта и резервных копий в «Загрузки»).")
-    bullet("`public/` — установочные файлы `DomControl-Android.apk` (версия 1.1.3), `DomControl-Windows.zip`, `DomControl.html`; локальные копии сборок хранятся в `release/`.")
+    bullet("`public/` — установочные файлы `DomControl-Android.apk` (версия 1.1.3), `DomControl.exe` (единый исполняемый файл для Windows, ~49 МБ), `DomControl.html`; копии сборок хранятся в `release/`.")
     bullet("`docs/` — диаграммы и материалы отчёта (`docs/final-report-assets/`, `docs/report/`), итоговый видеоролик `docs/DomControl_IT_project_video.mp4` и сценарий `docs/video_script.md`.")
     bullet("`database/` — SQL-экспорт рабочей базы Neon: `domcontrol_schema.sql`, `domcontrol_data.sql`, `domcontrol_full.sql`.")
     bullet("`python_app/README.md` и корневой `README.md` — инструкции по запуску, сборке и развёртыванию; `run_python.bat` — запуск основного приложения из исходников.")

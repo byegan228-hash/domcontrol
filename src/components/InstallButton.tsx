@@ -48,11 +48,11 @@ const DOWNLOADS: Record<
     note: "Передайте файл на телефон и установите. Разрешите установку из неизвестных источников. Android 7.0+.",
   },
   windows: {
-    file: "DomControl-Windows.zip",
-    name: "DomControl-Windows.zip",
+    file: "DomControl.exe",
+    name: "DomControl.exe",
     size: "49 МБ",
     title: "Приложение для Windows скачано",
-    note: "Распакуйте ZIP целиком в любую папку и запустите DomControl.exe. Основное приложение на Python + PySide6 (QtWebView/WebView2), Windows 10/11 x64. Нужен Microsoft Edge WebView2 Runtime (в Windows 11 уже установлен) и интернет для синхронизации с базой Neon.",
+    note: "Запустите DomControl.exe двойным щелчком — установка не требуется. Основное приложение на Python + PySide6 (QtWebView/WebView2), Windows 10/11 x64. Нужен Microsoft Edge WebView2 Runtime (в Windows 11 уже установлен) и интернет для синхронизации с базой Neon.",
   },
   html: {
     file: "DomControl.html",
@@ -246,7 +246,7 @@ export function InstallButton({
                       </span>
                       <span className="download-copy">
                         <b>Windows</b>
-                        <span>Python + PySide6 · ZIP · {DOWNLOADS.windows.size}</span>
+                        <span>Python + PySide6 · EXE · {DOWNLOADS.windows.size}</span>
                         <small>Windows 10/11, 64-bit</small>
                       </span>
                       <Icon name="download" size={18} />

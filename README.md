@@ -22,14 +22,14 @@ python python_app\main.py
 
 Или запустите `run_python.bat` в корне проекта — скрипт установит PySide6, если её нет, и откроет приложение. Резервный полностью нативный режим: `python python_app\main.py --native`.
 
-Готовая Windows-сборка: `DomControl-Windows.zip` (распаковать целиком и запустить `DomControl.exe`). Сборка из исходников:
+Готовая Windows-сборка: `public\DomControl.exe` — один исполняемый файл (~49 МБ), установка и распаковка не нужны: достаточно запустить двойным щелчком. Сборка из исходников:
 
 ```bat
 cd python_app
 build_exe.bat
 ```
 
-Результат: `python_app\dist\DomControl\DomControl.exe`. Адрес веб-интерфейса можно переопределить переменной окружения `DOMCONTROL_WEB_URL` (по умолчанию `https://domcontrol-chi.vercel.app/?native=windows`).
+Результат: `python_app\dist\DomControl.exe` (режим PyInstaller `--onefile`). Адрес веб-интерфейса можно переопределить переменной окружения `DOMCONTROL_WEB_URL` (по умолчанию `https://domcontrol-chi.vercel.app/?native=windows`).
 
 Подробнее о приложении: [`python_app/README.md`](./python_app/README.md).
 
@@ -83,7 +83,7 @@ neon.ts                Конфигурация Neon Function (env, AI Gateway)
 src/                   Веб-версия (React 19, TypeScript, Vite, PWA)
 android/               Android-приложение (Java, WebView, Gradle)
 public/                Статические файлы сайта:
-                       DomControl-Android.apk, DomControl-Windows.zip, DomControl.html
+                       DomControl-Android.apk, DomControl.exe, DomControl.html
 release/               Копии установочных файлов (локально)
 docs/                  Материалы отчёта, схемы, скриншоты, видео
   report/              Итоговый отчёт .docx
@@ -148,14 +148,14 @@ cd python_app
 build_exe.bat
 ```
 
-Затем `python_app\dist\DomControl\*` упаковывается в `DomControl-Windows.zip` вместе с `README.txt`.
+Результат сборки — единый файл `python_app\dist\DomControl.exe` (PyInstaller `--onefile`), который копируется в `public\DomControl.exe` и раздаётся сайтом напрямую.
 
 ## 7. Итоговые материалы
 
 - Отчёт `.docx`: `docs/report/Усик_Евгений_ИС-24Б_Backend_Отчет.docx` (39 страниц: 29 страниц основного текста и 10 страниц приложений; содержание обновлено, стили Times New Roman 14 пт)
 - Видеоролик: `docs/DomControl_IT_project_video.mp4` (2 мин 26 с, 1920×1080, мужская озвучка)
 - Исходный код, схема БД, инструкции: репозиторий GitHub https://github.com/byegan228-hash/domcontrol
-- Установочные файлы: `public/DomControl-Android.apk` (версия 1.1.3), `public/DomControl-Windows.zip`, `public/DomControl.html`
+- Установочные файлы: `public/DomControl-Android.apk` (версия 1.1.3), `public/DomControl.exe` (единый EXE для Windows, ~49 МБ), `public/DomControl.html`
 - Итоговый архив проекта: `DomControl-Final-Project.zip` (собирается `python tools\package_final_zip.py`)
 
 ## 8. Примечания

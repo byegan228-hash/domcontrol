@@ -24,6 +24,13 @@
         { "key": "Content-Type", "value": "application/zip" },
         { "key": "Content-Disposition", "value": "attachment; filename=DomControl-Windows.zip" }
       ]
+    },
+    {
+      "source": "/DomControl.exe",
+      "headers": [
+        { "key": "Content-Type", "value": "application/vnd.microsoft.portable-executable" },
+        { "key": "Content-Disposition", "value": "attachment; filename=DomControl.exe" }
+      ]
     }
   ]
 }
